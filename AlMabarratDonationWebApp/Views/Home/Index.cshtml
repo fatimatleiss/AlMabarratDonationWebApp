@@ -1,0 +1,396 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Wara l Nav Bar   -->
+
+<section class="slider-home-1 owl-carousel owl-theme">
+    <div class="hero-section item">
+        <img alt="hero-img" class="hero-img-style">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="hero-text">
+                        <h1>Allah is the Best of Providers</h1>
+                        <p>When things are too hard to handle, retreat & count your blessings instead</p>
+                        <a href="#" class="btn">Discover Courses</a>
+                    </div>
+                </div>
+                <!-- awal sura  -->
+                <div class="col-lg-6">
+                    <div class="hero-img">
+                        <img src="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-section item">
+        <!-- tene sura baed l swap  -->
+        <img src="" class="hero-img-style">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="hero-text">
+                        <h1>Be the Guardian of the Fatherless</h1>
+                        <p>
+                            "Your generosity today plants hope in an orphan’s heart and sows blessings for eternity."
+                        </p>
+                        <a href="#" class="btn">Discover Courses</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-img">
+                        <!-- tlet sura  -->
+                        <img src="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-section item">
+        <img class="hero-img-style">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="hero-text">
+                        <h1>Allah is the Best of Providers</h1>
+                        <p>When things are too hard to handle, retreat & count your blessings instead</p>
+                        <a href="#" class="btn">Discover Courses</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-img">
+                        <img src="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gap no-top">
+    <div class="container">
+        <div class="namaz-timing">
+            <div class="namaz-time">
+                <img src="">
+                <h4>Kaffara</h4>
+                <h5><span></span></h5>
+            </div>
+            <div class="namaz-time">
+                <img src="">
+                <h4>Fitra</h4>
+                <h5><span></span></h5>
+            </div>
+            <div class="namaz-time">
+                <img src="">
+                <h4>Khums</h4>
+                <h5><span></span></h5>
+            </div>
+            <div class="namaz-time">
+                <img src="">
+                <h4>Sadaqa </h4>
+                <h5><span></span></h5>
+            </div>
+            <div class="namaz-time">
+                <img src="">
+                <h4>Fedya</h4>
+                <h5><span></span></h5>
+            </div>
+            <div class="namaz-time">
+                <img src="">
+                <h4>Nazr</h4>
+                <h5><span></span></h5>
+            </div>
+        </div>
+    </div>
+    <!-- Popup Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="paymentTitle">Make a Payment</h2>
+            <form id="paymentForm">
+                <input type="number" id="amount" placeholder="Enter amount (USD)" required min="1" />
+                <button type="submit">Pay Now</button>
+            </form>
+        </div>
+    </div>
+    <style>
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+            .modal-content h2 {
+                color: #2e7d32; /* Dark green */
+                margin-bottom: 20px;
+            }
+
+            .modal-content input[type="number"] {
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border: 2px solid #c8e6c9;
+                border-radius: 8px;
+                font-size: 16px;
+            }
+
+            .modal-content button {
+                background-color: #2e7d32;
+                color: white;
+                padding: 12px 20px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 16px;
+                transition: background-color 0.3s ease;
+            }
+
+                .modal-content button:hover {
+                    background-color: #1b5e20;
+                }
+
+        .close-btn {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #888;
+        }
+
+            .close-btn:hover {
+                color: #000;
+            }
+    </style>
+    <script>
+        const modal = document.getElementById("paymentModal");
+        const closeBtn = document.querySelector(".close-btn");
+        const title = document.getElementById("paymentTitle");
+        let selectedPaymentName = "";
+
+        document.querySelectorAll(".namaz-time h4").forEach(item => {
+            item.addEventListener("click", () => {
+                selectedPaymentName = item.textContent.trim();
+                title.textContent = `Pay for ${selectedPaymentName}`;
+                modal.style.display = "flex";
+            });
+        });
+
+        closeBtn.onclick = () => {
+            modal.style.display = "none";
+        };
+
+        window.onclick = (event) => {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        };
+
+        document.getElementById("paymentForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById("amount").value);
+
+            if (amount && amount > 0 && selectedPaymentName) {
+                try {
+                    const response = await fetch('/api/payment/create-checkout-session', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            paymentName: selectedPaymentName,
+                            amount: amount
+                        })
+                    });
+
+                    // First check if response is OK (status 200-299)
+                    if (!response.ok) {
+                        const errorText = await response.text(); // fallback if not JSON
+                        throw new Error(errorText || "Unexpected error occurred.");
+                    }
+
+                    let data;
+                    try {
+                        data = await response.json();
+                    } catch (jsonError) {
+                        throw new Error("Invalid JSON returned from server.");
+                    }
+
+                    if (data.url) {
+                        window.location.href = data.url; // Redirect to Stripe Checkout
+                    } else {
+                        alert("There was an issue processing your payment.");
+                    }
+
+                } catch (error) {
+                    alert("Error: " + error.message);
+                }
+            } else {
+                alert("Please enter a valid amount.");
+            }
+        });
+    </script>
+
+
+    <section class="position-relative">
+        <div class="container">
+            <div class="heading">
+                <img src="~/img/heading-img.png" alt="icon">
+                <p>Welcome to Al-Mabarrat Association </p>
+                <h2>Know The Real History of Al-Mabarrat</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="islamic-history-container">
+                        <div class="islamic-history">
+                            <p>
+                                "Al Mabarrat Association is more than a charity—it's a beacon of hope,
+                                transforming lives through education, healthcare, and unwavering compassion.
+                                Rooted in the values of dignity and empowerment, it nurtures orphans, educates
+                                the underprivileged, and heals the sick, building a future where no child is
+                                left behind. Beyond aid, Al Mabarrat sows the seeds of resilience, ensuring that
+                                every act of kindness becomes a stepping stone toward a stronger, more just society."
+                            </p>
+                            <ul class="list">
+                                <li>Astonishing Facilities</li>
+                                <li>Helping Communities</li>
+                                <li>Charity Campaigns</li>
+                                <li>Feeding Hungry People</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row align-items-end">
+                        <div class="col-lg-5 col-6">
+                            <!--  <div class="circle-text">
+                                 <img src="" class="circle-text-img" >
+                                 <figure class="circle-img">
+                                     <img src="~/img/mabarat-logo-2.webp" >
+                                 </figure>
+                            </div>  -->
+
+                            <div class="real-history-book hoverimg">
+                                <figure>
+                                    <img src="">
+                                </figure>
+                            </div>
+                        </div>
+                        <div class="col-lg-7 col-6">
+                            <div class="real-history-book two hoverimg">
+                                <figure>
+                                    <img src="~/img/colorfulKid.jpg">
+
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="gap islamic-ayat no-bottom">
+    </section>
+    <section class="listen-holy" style="background-image: url('/img/pierre-papier-ciseaux-blanc-white-chocolate.png');">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="heading two">
+                        <p>Listen Holy Quran</p>
+                        <h2>Recite & Listen the Holy Quran Online</h2>
+                        <h6>Duis aute irure dolor in reprehenit in voluptate velit esse cillum dolo re eu fugiat nulla pariatur.</h6>
+                        <div class="wrapper">
+                            <h4>Surah Al-Ma'un</h4>
+                            <h5>(Abd-ur-Rahman Mossad)</h5>
+                            <audio preload="auto" controls>
+                                <source src="audio/107.mp3">
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+                <div class="offset-lg-1 col-lg-5">
+                    <div class="support-us" style="background-image: url(img/color-bg.jpg);">
+                        <h4>Support us, we need your help.</h4>
+                        <div class="progressbar">
+                            <div class="circle" data-percent="85">
+                                <div></div>
+                            </div>
+                        </div>
+                        <h6></h6>
+                        <span></span>
+                        <a href="#" class="btn">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="gap">
+    </section>
+    <section>
+        <div class="container">
+            <div class="fun-facts">
+                <div class="islamic-mosque" style="background-image: url(img/color-bg.jpg);">
+                    <div class="count-style">
+                        <h2 data-max="@ViewBag.DonorCount"><sup>+</sup></h2>
+                    </div>
+                    <h5>Donors</h5>
+                    <img src="img/fun-facts-1.png" alt="fun-facts">
+                </div>
+                <div class="islamic-mosque" style="background-image: url(img/color-bg.jpg);">
+                    <div class="count-style">
+                        <h2 data-max="@ViewBag.OrphanCount"><sup>+</sup></h2>
+                    </div>
+                    <h5>Orphans</h5>
+                    <img src="img/fun-facts-2.png" alt="fun-facts">
+                </div>
+                <div class="islamic-mosque" style="background-image: url(img/color-bg.jpg);">
+                    <div class="count-style">
+                        <h2 data-max="@ViewBag.SponsorshipCount"><sup>+</sup></h2>
+                    </div>
+                    <h5>Sponsorships</h5>
+                    <img src="img/fun-facts-3.png" alt="fun-facts">
+                </div>
+                <div class="islamic-mosque" style="background-image: url(img/color-bg.jpg);">
+                    <div class="count-style">
+                        <h2 data-max="@ViewBag.CampaignsCount"><sup>+</sup></h2>
+                    </div>
+                    <h5>Campaigns</h5>
+                    <img src="img/fun-facts-4.png" alt="fun-facts">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="gap islamic-ayat no-bottom">
+    
+    </section>
+   
+    <div class="join-our-community" style="background-image: url(assets/img/color-bg.jpg);">
+        <!--            <a href="/Identity/Account/Register?returnUrl=%2F" class="btn">Join Our Community</a>
+        -->
+
+    </div>
+    <div class="heading">
+        <img src="~/img/heading-img.png" alt="icon">
+    </div>

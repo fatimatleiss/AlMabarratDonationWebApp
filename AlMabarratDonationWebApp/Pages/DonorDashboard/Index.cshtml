@@ -1,0 +1,651 @@
+﻿@page
+@model AlMabarratDonationWebApp.Pages.DonorDashboard.IndexModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@using System.Globalization
+@{
+    ViewData["Title"] = "My Sponsorship Payments";
+    var token = Antiforgery.GetAndStoreTokens(HttpContext).RequestToken;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4b5563; /* Darker grey */
+            --secondary-color: #6b7280; /* Medium grey */
+            --accent-color: #a7f3d0; /* Very light green */
+            --light-bg: #f3f4f6; /* Light grey */
+            --success-color: #34d399; /* Soft green */
+            --warning-color: #fbbf24; /* Amber */
+            --danger-color: #f87171; /* Soft red */
+            --text-primary: #374151; /* Dark grey (matches button) */
+            --text-secondary: #4b5563; /* Slightly lighter grey */
+        }
+
+        body {
+            background-color: #e5e7eb; /* Slightly darker background */
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #e5e7eb, #d1d5db); /* Light grey gradient */
+            color: var(--text-primary); /* Changed to dark grey */
+            padding: 2rem 0;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        /* Home button styling */
+        .home-btn {
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            color: var(--text-primary); /* Dark grey to match button */
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: transparent;
+            border: none;
+        }
+
+            .home-btn:hover {
+                color: var(--success-color); /* Green on hover */
+                transform: scale(1.1);
+            }
+
+        /* Profile section */
+        .profile-section {
+            color: var(--text-primary); /* Dark grey to match button */
+        }
+
+        .dashboard-toggle-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+            .dashboard-toggle-buttons .toggle-btn {
+                padding: 0.6rem 1.5rem;
+                border-radius: 8px;
+                font-weight: 500;
+                border: 2px solid var(--primary-color);
+                background-color: white;
+                color: var(--primary-color);
+                transition: all 0.2s ease;
+            }
+
+                .dashboard-toggle-buttons .toggle-btn:hover {
+                    background-color: var(--primary-color);
+                    color: white;
+                }
+
+                .dashboard-toggle-buttons .toggle-btn.active {
+                    background-color: var(--primary-color);
+                    color: white;
+                }
+
+        /* Rest of your existing styles */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            background-color: white;
+            border: 1px solid #e5e7eb;
+        }
+            .card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+                border-color: var(--accent-color);
+            }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid #f3f4f6;
+            font-weight: 600;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .card-header h5 {
+                margin: 0;
+                color: var(--text-primary);
+            }
+
+        .table th {
+            border-top: none;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            padding: 0.75rem 1.5rem;
+            background-color: #f9fafb;
+        }
+
+        .table td {
+            padding: 1rem 1.5rem;
+            vertical-align: middle;
+            border-color: #f3f4f6;
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+
+        .badge-pending {
+            background-color: rgba(107, 114, 128, 0.1);
+            color: var(--primary-color);
+        }
+
+        .badge-postponed {
+            background-color: rgba(251, 191, 36, 0.1);
+            color: var(--warning-color);
+        }
+
+        .badge-paid {
+            background-color: rgba(52, 211, 153, 0.1);
+            color: var(--success-color);
+        }
+
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background-color: var(--text-primary);
+                border-color: var(--text-primary);
+            }
+
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+            .btn-success:hover {
+                background-color: #10b981;
+                border-color: #10b981;
+            }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            border-color: var(--warning-color);
+            color: white;
+        }
+
+        .month-header {
+            background-color: #f9fafb;
+            padding: 0.75rem 1.5rem;
+            margin: 0 -1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .filter-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f3f4f6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+            .empty-state i {
+                font-size: 3rem;
+                color: #e5e7eb;
+                margin-bottom: 1rem;
+            }
+
+        /* Green accent elements */
+        .table tr:hover td {
+            background-color: rgba(167, 243, 208, 0.1);
+        }
+
+        .dashboard-header .bi-person-circle {
+            color: var(--success-color);
+        }
+
+        .btn-outline-light {
+            border-color: #d1d5db;
+            color: var(--text-primary);
+        }
+
+            .btn-outline-light:hover {
+                background-color: white;
+                border-color: white;
+                color: var(--primary-color);
+            }
+
+        .donation-title {
+            color: #1f2937; /* Dark gray */
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+    </style>
+</head>
+<body>
+
+
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3 mb-0 text-gray-900">@ViewData["Title"]</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="@Url.Action("Index", "Home")" class="home-btn" title="Home">
+                        <i class="bi bi-house-door"></i>
+                    </a>
+
+
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-person-circle fs-3 me-2 text-white"></i>  
+                        <span class="text-gray-900">@Model.UserEmail</span>  
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="dashboard-toggle-buttons">
+            <button id="btnSponsorship" class="toggle-btn active" onclick="showSection('sponsorship')">
+                Sponsorship Payments
+            </button>
+            <button id="btnDonation" class="toggle-btn" onclick="showSection('donations')">
+                General Donations
+            </button>
+            <button id="btnDonationHistory" class="toggle-btn" onclick="showSection('donationHistory')">
+                 Donation History
+            </button>
+        </div>
+
+        <div id="sponsorshipSection">
+
+        <div class="filter-section">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Show payments from:</label>
+                        <input type="date" id="startDate" class="form-control"
+                               value="@(Request.Query["startDate"].FirstOrDefault() ?? DateTime.Today.ToString("yyyy-MM-dd"))" />
+
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">to:</label>
+
+                        <input type="date" id="endDate" class="form-control"
+                               value="@(Request.Query["endDate"].FirstOrDefault() ?? DateTime.Today.AddMonths(3).ToString("yyyy-MM-dd"))" />
+
+                </div>
+                <div class="col-md-4">
+                    <button type="button" class="btn btn-primary w-100" onclick="filterPayments()">
+                        <i class="bi bi-funnel me-2"></i>Update View
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+   
+            <!-- Upcoming Payments Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-calendar-check me-2"></i>Upcoming Payments</h5>
+                    <span class="badge bg-light text-primary">@Model.UpcomingPayments.Count() payments</span>
+                </div>
+                <div class="card-body p-0">
+                    @{
+                        var groupedPayments = Model.UpcomingPayments
+                        .GroupBy(p => new { p.DueDate.Year, p.DueDate.Month })
+                        .OrderBy(g => g.Key.Year)
+                        .ThenBy(g => g.Key.Month);
+                    }
+
+                    @if (Model.UpcomingPayments.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Sponsorship</th>
+                                        <th>Amount</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var monthGroup in groupedPayments)
+                                    {
+                                        <tr class="month-header">
+                                            <td colspan="5">
+                                                @(new DateTime(2000, monthGroup.Key.Month, 1).ToString("MMMM")) @monthGroup.Key.Year
+                                            </td>
+                                        </tr>
+
+                                        @foreach (var payment in monthGroup.OrderBy(p => p.DueDate))
+                                        {
+                                            <tr data-payment-id="@payment.Id" class="@(payment.Status == "Postponed" ? "table-warning" : "")">
+                                                <td>Sponsorship #@payment.SponsorshipId</td>
+                                                <td class="payment-amount">@payment.Amount.ToString("C")</td>
+                                                <td>@payment.DueDate.ToString("d")</td>
+                                                <td>
+                                                    <span class="badge @(payment.Status == "Pending" ? "badge-pending" : payment.Status == "Postponed" ? "badge-postponed" : "badge-paid")">
+                                                        @payment.Status
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex gap-2">
+                                                        @if (payment.Status == "Pending")
+                                                        {
+                                                            <button type="button" class="btn btn-sm btn-success stripe-pay"
+                                                                    data-payment-id="@payment.Id">
+                                                                <i class="bi bi-credit-card me-1"></i>Pay via Stripe
+                                                            </button>
+                                                            <button type="button" class="btn btn-sm btn-warning" onclick="postponePayment(@payment.Id)">
+                                                                <i class="bi bi-clock me-1"></i>Postpone
+                                                            </button>
+                                                        }
+                                                        else if (payment.Status == "Postponed")
+                                                        {
+                                                            <button type="button" class="btn btn-sm btn-primary stripe-pay"
+                                                                    data-payment-id="@payment.Id">
+                                                                <i class="bi bi-credit-card me-1"></i>Pay via Stripe
+                                                            </button>
+                                                            <button type="button" class="btn btn-sm btn-secondary" onclick="reinstatePayment(@payment.Id)">
+                                                                <i class="bi bi-arrow-counterclockwise me-1"></i>Reinstate
+                                                            </button>
+                                                        }
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="bi bi-calendar-x"></i>
+                            <h5>No Upcoming Payments</h5>
+                            <p class="text-muted">No upcoming payments found for the selected period.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div id="donationsSection" style="display: none;">
+            <div class="row g-4">
+                @foreach (var type in Model.DonationTypes)
+                {
+                    <div class="col-md-4" style="text-align: center;">
+                        <div class="card shadow-sm p-3">
+                            <h5 class="donation-title">@type.Name</h5>
+                            <button class="btn btn-success w-100 mt-2 stripe-pay-donation" data-donation-type="@type.Name">
+                                Donate
+                            </button>
+                        </div>
+                    </div>
+
+                }
+            </div>
+
+        </div>
+        <!-- Donation History Section -->
+        <div id="donationHistory" style="display: none;">
+            <div class="card mt-4">
+                <div class="card-header text-white" style="background-color: var(--success-color);">
+                    <h5 class="mb-0">Donation History</h5>
+                </div>
+
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Donation Type</th>
+                                <th scope="col">Amount (USD)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.PaidDonations.Any())
+                            {
+                                foreach (var donation in Model.PaidDonations)
+                                {
+                                    <tr>
+                                        <td>@donation.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                        <td>@donation.DonationType?.Name</td>
+                                        <td>$@donation.Amount.ToString("N2")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center">No paid donations found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <th colspan="2" class="text-end">Total Paid</th>
+                                <th>$@Model.TotalPaidDonations.ToString("N2")</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+      
+    </div>
+    <div class="modal fade" id="customDonationModal" tabindex="-1" aria-labelledby="donationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <!-- Added modal-dialog-centered here -->
+            <div class="modal-content">
+                <form id="donationForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="donationModalLabel">Make a Donation</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="donationType" name="donationType" />
+                        <div class="mb-3">
+                            <label for="donationAmount" class="form-label">Amount (USD)</label>
+                            <input type="number" class="form-control" id="donationAmount" name="donationAmount" required min="1" step="0.01" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success w-100">Proceed to Pay</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Hidden anti-forgery form -->
+    <form method="post" id="antiForgeryForm" style="display: none;">
+        @Html.AntiForgeryToken()
+    </form>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <script>
+        const antiForgeryToken = '@token';
+        const stripe = Stripe('pk_test_51RKdmjRo5gCV8Pmftdd26AxTE2w9Q9PzQoy8b71xLt11DOCtxHksmiPS7I34GSL9EyqYn4SWOO5XopAlWXgU4gLy00GMSYlTHY');
+        // Helper to post with antiforgery and return JSON or throw error
+        async function postData(url, data) {
+            const formData = new FormData();
+            for (const key in data) {
+                formData.append(key, data[key]);
+            }
+            formData.append('__RequestVerificationToken', antiForgeryToken);
+
+            const response = await fetch(url, {
+                method: 'POST',
+                body: formData,
+                // headers: { 'RequestVerificationToken': antiForgeryToken } // optional if using formData
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(errorText || 'Server error');
+            }
+            return response.json();
+        }
+
+        // General function to handle Stripe checkout redirect
+        async function redirectToStripeCheckout(sessionId) {
+            const { error } = await stripe.redirectToCheckout({ sessionId });
+            if (error) throw error;
+        }
+
+        // Generic function to handle button disable/enable & spinner
+        function toggleButtonLoading(button, isLoading, originalHtml) {
+            if (isLoading) {
+                button.disabled = true;
+                button.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Processing...`;
+            } else {
+                button.disabled = false;
+                button.innerHTML = originalHtml;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sponsorship payment buttons
+            document.querySelectorAll('.stripe-pay').forEach(button => {
+                button.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const paymentId = button.getAttribute('data-payment-id');
+                    const originalHtml = button.innerHTML;
+                    try {
+                        toggleButtonLoading(button, true);
+                        const session = await postData('?handler=CreateStripeCheckout', { paymentId });
+                        await redirectToStripeCheckout(session.id);
+                    } catch (error) {
+                        alert('Payment failed: ' + error.message);
+                    } finally {
+                        toggleButtonLoading(button, false, originalHtml);
+                    }
+                });
+            });
+
+            // General donation buttons - switch from form submit to button click for consistency
+            document.querySelectorAll('.stripe-pay-donation').forEach(button => {
+                button.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const donationType = button.getAttribute('data-donation-type');
+                    const amountStr = prompt(`Enter donation amount for "${donationType}" (USD):`);
+                    if (!amountStr) return;
+
+                    const amount = parseFloat(amountStr);
+                    if (isNaN(amount) || amount <= 0) {
+                        alert("Please enter a valid positive amount.");
+                        return;
+                    }
+
+                    const originalHtml = button.innerHTML;
+                    try {
+                        toggleButtonLoading(button, true);
+                        const session = await postData('/DonorDashboard?handler=CreateGeneralDonationCheckout', {
+                            donationType,
+                            amount
+                        });
+                        await redirectToStripeCheckout(session.id);
+                    } catch (error) {
+                        alert('Payment failed: ' + error.message);
+                    } finally {
+                        toggleButtonLoading(button, false, originalHtml);
+                    }
+                });
+            });
+
+            // Postpone payment
+            window.postponePayment = async function (paymentId) {
+                if (!confirm('Are you sure you want to postpone this payment?')) return;
+                try {
+                    await postData(`?handler=PostponePayment&paymentId=${paymentId}`, {});
+                    location.reload();
+                } catch (error) {
+                    alert('Failed to postpone payment: ' + error.message);
+                }
+            };
+
+            // Reinstate payment
+            window.reinstatePayment = async function (paymentId) {
+                if (!confirm('Return this payment to pending status?')) return;
+                try {
+                    await postData(`?handler=ReinstatePayment&paymentId=${paymentId}`, {});
+                    location.reload();
+                } catch (error) {
+                    alert('Failed to reinstate payment: ' + error.message);
+                }
+            };
+
+            // Filter payments (unchanged)
+            window.filterPayments = function () {
+                const start = document.getElementById('startDate').value;
+                const end = document.getElementById('endDate').value;
+                window.location.href = `?startDate=${start}&endDate=${end}`;
+            };
+
+            // Show section toggle (unchanged)
+            window.showSection = function (section) {
+                const sponsorship = document.getElementById('sponsorshipSection');
+                const donations = document.getElementById('donationsSection');
+                const donationHistory = document.getElementById('donationHistory');
+
+                const btnSponsorship = document.getElementById('btnSponsorship');
+                const btnDonation = document.getElementById('btnDonation');
+                const btnDonationHistory = document.getElementById('btnDonationHistory');
+
+                sponsorship.style.display = section === 'sponsorship' ? 'block' : 'none';
+                donations.style.display = section === 'donations' ? 'block' : 'none';
+                donationHistory.style.display = section === 'donationHistory' ? 'block' : 'none';
+
+                btnSponsorship.classList.toggle('active', section === 'sponsorship');
+                btnDonation.classList.toggle('active', section === 'donations');
+                btnDonationHistory.classList.toggle('active', section === 'donationHistory');
+            }
+        });
+    </script>
+
+</body>
+</html>

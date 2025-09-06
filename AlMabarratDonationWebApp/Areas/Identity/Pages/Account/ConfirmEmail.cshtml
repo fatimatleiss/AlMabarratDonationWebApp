@@ -1,0 +1,137 @@
+﻿@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = "Confirm email";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>@ViewData["Title"]</h1>
+        </div>
+
+        <div class="status-message">
+            @Model.StatusMessage
+        </div>
+
+        <button type="button" class="btn-home" onclick="window.location.href='/Identity/Account/Login'">
+            Go to Login
+        </button>
+
+        <div class="footer">
+            <p>If you did not request this, please ignore this email.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+<style>
+    :root {
+        --primary-green: #2e7d32;
+        --light-green: #e8f5e9;
+        --dark-green: #1b5e20;
+        --white: #ffffff;
+        --text-dark: #333333;
+        --text-light: #f5f5f5;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+        height: 100%;
+        background-color: var(--light-green);
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 500px;
+        width: 100%;
+        background-color: var(--white);
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .header {
+        background-color: var(--primary-green);
+        color: var(--white);
+        padding: 25px 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .status-message {
+        padding: 30px 20px;
+        color: var(--text-dark);
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .btn-home {
+        background-color: var(--primary-green);
+        color: var(--white);
+        border: none;
+        padding: 12px 24px;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-home:hover {
+        background-color: var(--dark-green);
+        transform: translateY(-2px);
+    }
+
+    .footer {
+        padding: 20px;
+        background-color: var(--light-green);
+        color: var(--text-dark);
+        font-size: 14px;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .text-success {
+        color: var(--primary-green);
+        font-weight: 500;
+    }
+
+    .text-danger {
+        color: #d32f2f;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 600px) {
+        .container {
+            max-width: 100%;
+        }
+
+        .header h1 {
+            font-size: 20px;
+        }
+    }
+</style>

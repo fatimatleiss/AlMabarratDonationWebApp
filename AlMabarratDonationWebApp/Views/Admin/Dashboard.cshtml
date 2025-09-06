@@ -1,0 +1,210 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+
+@{
+    ViewData["Title"] = @Localizer["AdminDashboard"];
+    Layout = "_AdminLayout";
+    int supported = ViewBag.OrphansSupported ?? 0;
+    int total = ViewBag.TotalOrphans ?? 1; // avoid division by zero
+    int percentage = (int)Math.Round((double)supported / total * 100);
+    var campaign = ViewBag.RecentCampaign as AlMabarratDonationWebApp.Application.DTO.CampaignDto;
+    var progress = campaign?.TargetAmount > 0 ? (int)((campaign.CurrentAmount / campaign.TargetAmount) * 100) : 0;
+    var top = ViewBag.TopCampaign as AlMabarratDonationWebApp.Application.DTO.CampaignDto;
+    var topProgress = top?.TargetAmount > 0 ? (int)((top.CurrentAmount / top.TargetAmount) * 100) : 0;
+
+}
+
+
+<main class="p-6">
+    <!-- Cards Row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+        <!-- Inactive Staff -->
+        <a asp-controller="Staff" asp-action="Inactive" style="text-decoration: none; color: inherit;">
+            <div class="dashboard-card bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                        <i class="fas fa-users text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">@Localizer["InactiveStaff"]</p>
+                        <p class="text-2xl font-semibold text-gray-800">@ViewBag.InActiveStaffCount</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Active Donors -->
+        <a asp-action="Index" asp-controller="Donor" style="text-decoration: none; color: inherit;">
+            <div class="dashboard-card bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-green-100 text-green-600">
+                        <i class="fas fa-users text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">@Localizer["ActiveDonors"]</p>
+                        <p class="text-2xl font-semibold text-gray-800">@ViewBag.ActiveDonors</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Total Orphans -->
+        <div class="dashboard-card bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                    <i class="fas fa-child text-xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">@Localizer["TotalOrphans"]</p>
+                    <p class="text-2xl font-semibold text-gray-800">@ViewBag.TotalOrphans</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Sponsorships -->
+        <div class="dashboard-card bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                    <i class="fas fa-hand-holding-heart text-xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">@Localizer["TotalSponsorships"]</p>
+                    <p class="text-2xl font-semibold text-gray-800">@ViewBag.TotalSponsorships</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Orphans Supported Card -->
+        <div class="dashboard-card bg-white p-6 rounded-lg shadow text-center">
+            <div class="text-sm font-medium text-gray-500 mb-2">@Localizer["OrphansSupported"]</div>
+            <div class="circle-chart mx-auto w-32 h-32">
+                <svg viewBox="0 0 36 36" class="circular-chart blue">
+                    <path class="circle-bg"
+                          d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle"
+                          stroke-dasharray="@percentage, 100"
+                          d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage text-sm fill-current text-blue-600">@percentage%</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Top Campaigns Card -->
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-lg font-semibold text-gray-800 mb-6">@Localizer["TopCampaigns"]</h2>
+
+            @if (top != null)
+            {
+                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="font-medium">@top.Title</span>
+                        <span>@string.Format("{0:C0}", top.CurrentAmount)/@string.Format("{0:C0}", top.TargetAmount)</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full progress-bar">
+                        <div class="bg-blue-600 progress-bar" style="width: @topProgress%"></div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <p class="text-sm text-gray-500">@Localizer["NoTopCampaign"]</p>
+            }
+
+            <a asp-controller="Campaign" asp-action="Index"
+               class="mt-6 block text-center w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                @Localizer["ViewAllCampaigns"]
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-lg font-semibold text-gray-800">@Localizer["CampaignManagement"]</h2>
+            <a asp-controller="Campaign" asp-action="Create" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                <i class="fas fa-plus mr-2"></i> @Localizer["AddNewCampaign"]
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">@Localizer["Title"]</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">@Localizer["Target"]</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">@Localizer["Raised"]</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">@Localizer["Progress"]</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">@Localizer["Country"]</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">@Localizer["Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @if (campaign != null)
+                    {
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-gray-900">@campaign.Title</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">
+                                @string.Format("{0:C}", campaign.TargetAmount)
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">
+                                @string.Format("{0:C}", campaign.CurrentAmount)
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-600 h-2 rounded-full" style="width: @progress%"></div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">@campaign.Country</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex gap-3 items-center">
+                                <!-- Edit Icon -->
+                                <a asp-controller="Campaign" asp-action="Edit" asp-route-id="@campaign.CampaignID" title="Edit" class="text-blue-600 hover:text-blue-900">
+                                    <i class="bx bx-edit"></i>
+                                </a>
+
+                                <!-- Delete Icon -->
+                                <form asp-controller="Campaign" asp-action="Delete" asp-route-id="@campaign.CampaignID" method="post" class="inline" onsubmit="return confirm('@Localizer["DeleteConfirmation"]');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" title="Delete" class="bg-transparent border-0 p-0 text-red-600 hover:text-red-900">
+                                        <i class="bx bx-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+
+
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr><td colspan="6" class="text-center text-gray-500 py-4">@Localizer["NoCampaignsAvailable"]</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+@section Scripts {
+    <script>
+        const modal = document.getElementById('campaignModal');
+        const closeBtn = document.getElementById('closeModal');
+
+        closeBtn?.addEventListener('click', () => {
+            modal?.classList.add('hidden');
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.classList.add('hidden');
+            }
+        });
+    </script>
+}

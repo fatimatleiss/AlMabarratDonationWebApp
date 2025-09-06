@@ -1,0 +1,99 @@
+﻿@model AlMabarratDonationWebApp.Application.ViewModels.CreateOrphanViewModel
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+@if (Model.OrphanID != 0)
+{
+    <input type="hidden" asp-for="OrphanID" />
+}
+
+<div class="form-group">
+    <label asp-for="FullName" class="form-label">Full Name</label>
+    <input asp-for="FullName" class="form-control" id="FullName" />
+    <span asp-validation-for="FullName" class="validation-error"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="DateOfBirth" class="form-label">Date Of Birth</label>
+    <input asp-for="DateOfBirth" type="text" class="form-control datepicker"
+           id="DateOfBirth"
+           placeholder="yyyy-MM-dd"
+           value="@(Model.DateOfBirth == default ? DateTime.Today.ToString("yyyy-MM-dd") : Model.DateOfBirth.ToString("yyyy-MM-dd"))" />
+    <span asp-validation-for="DateOfBirth" class="validation-error"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="Gender" class="form-label">Gender</label>
+    <select asp-for="Gender" class="form-select" id="Gender">
+        <option value="">-- Select --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+    <span asp-validation-for="Gender" class="validation-error"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="LostParents" class="form-label">Lost Parents</label>
+    <select asp-for="LostParents" class="form-select" id="LostParents">
+        <option value="">-- Select --</option>
+        <option value="Father">Father</option>
+        <option value="Both">Both</option>
+    </select>
+    <span asp-validation-for="LostParents" class="validation-error"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="Status" class="form-label">Status</label>
+    <select asp-for="Status" class="form-select" id="Status">
+        <option value="">-- Select Status --</option>
+        <option value="Resident">Resident</option>
+        <option value="Home Stayed">Home Stayed</option>
+        <option value="PartTimeResident">Part-time Resident</option>
+    </select>
+    <span asp-validation-for="Status" class="validation-error"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="DateJoined" class="form-label">Date Joined</label>
+    <input asp-for="DateJoined" type="text" class="form-control datepicker"
+           id="DateJoined"
+           placeholder="yyyy-MM-dd"
+           value="@(Model.DateJoined == default ? DateTime.Today.ToString("yyyy-MM-dd") : Model.DateJoined.ToString("yyyy-MM-dd"))" />
+    <span asp-validation-for="DateJoined" class="validation-error"></span>
+    <span id="dateValidationError" class="validation-error" style="display: none;">Date joined must be after date of birth</span>
+    @if (ViewData.ModelState["DateJoined"]?.Errors?.Count > 0)
+    {
+        <span class="validation-error">@ViewData.ModelState["DateJoined"].Errors.First().ErrorMessage</span>
+    }
+</div>
+
+<div class="form-group">
+    <label asp-for="MotherName" class="form-label">Mother's Name</label>
+    <input asp-for="MotherName" class="form-control" id="MotherName" />
+    <span asp-validation-for="MotherName" class="validation-error"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="HealthCondition" class="form-label">Health Condition</label>
+    <input asp-for="HealthCondition" class="form-control" id="HealthCondition" />
+    <span asp-validation-for="HealthCondition" class="validation-error"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="Nationality" class="form-label">Nationality</label>
+    <select asp-for="Nationality" asp-items="Model.Nationalities" class="form-select select2-dropdown" id="Nationality">
+        <option value="">-- Select Nationality --</option>
+    </select>
+    <span asp-validation-for="Nationality" class="validation-error"></span>
+</div>
+
+<style>
+    .validation-error {
+        color: red;
+        font-weight: normal;
+        font-size: 0.9rem;
+    }
+</style>

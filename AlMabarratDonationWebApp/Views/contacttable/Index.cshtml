@@ -1,0 +1,115 @@
+﻿@model IEnumerable<AlMabarratDonationWebApp.Application.DTO.ContactReadDto>
+
+@{
+    Layout = User.IsInRole("Admin") ? "~/Views/Shared/_AdminLayout.cshtml" : "~/Views/Shared/_StaffLayout.cshtml";
+    ViewBag.Title = "Contact Messages";
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+<section class="grid-section">
+    <div class="content-container d-flex align-items-center">
+        <h4 class="pt-1 mb-0">Total Contacts:</h4>
+        <p id="topNb" class="mb-0 ms-3">
+            <strong>@Model.Count()</strong>
+        </p>
+    </div>
+</section>
+
+<div class="card custom-table-container">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="contactsTable" class="table text-center">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date Sent</th>
+                        <th>Replied</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var contact in Model)
+                    {
+                        <tr>
+                            <td>@contact.Name</td>
+                            <td>@contact.Email</td>
+                            <td>@contact.Subject</td>
+                            <td>@contact.Message</td>
+                            <td>@contact.DateSent?.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                <span class="badge @(contact.IsReplied ?? false ? "bg-success" : "bg-warning")">
+                                    @(contact.IsReplied ?? false ? "Yes" : "No")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <form method="post" asp-controller="ContactTable" asp-action="Delete" asp-route-id="@contact.Id" class="d-inline" onsubmit="return confirmDelete(this, event);">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-link p-0" title="Delete">
+                                            <i class="bx bx-trash text-danger"></i>
+                                        </button>
+                                    </form>
+                                    <a asp-action="Reply" asp-route-id="@contact.Id" title="Reply">
+                                        <i class="bx bx-mail-send text-primary"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(form, event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This will delete the message.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            if ($.fn.DataTable.isDataTable('#contactsTable')) {
+                $('#contactsTable').DataTable().destroy();
+            }
+
+            $('#contactsTable').DataTable({
+                columnDefs: [{ orderable: false, targets: [6] }],
+                deferRender: true,
+                responsive: true,
+                processing: true,
+                pageLength: 10,
+                language: {
+                    search: "🔎 Search:",
+                    zeroRecords: "No contact messages found",
+                    paginate: {
+                        previous: "Previous", next: "Next", first: "First", last: "Last"
+                    },
+                    lengthMenu: "Display _MENU_ contacts",
+                    info: "Page _PAGE_ of _PAGES_",
+                    infoEmpty: "No data available"
+                },
+                dom: '<"d-flex justify-content-between mb-3"lf>rt<"d-flex justify-content-between mt-3"ip>',
+            });
+        });
+    </script>
+}

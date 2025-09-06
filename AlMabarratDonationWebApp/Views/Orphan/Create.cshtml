@@ -1,0 +1,26 @@
+﻿@model AlMabarratDonationWebApp.Application.ViewModels.CreateOrphanViewModel
+@using System.Security.Claims
+@{
+    var role = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
+
+    Layout = role == "Admin" ? "~/Views/Shared/_AdminLayout.cshtml"
+           : role == "Staff" ? "~/Views/Shared/_StaffLayout.cshtml"
+           : "~/Views/Shared/_Layout.cshtml"; 
+}
+<link rel="stylesheet" href="~/css/AddForm.css" asp-append-version="true" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<div class="orphan-form-container">
+    <h2 class="orphan-form-title">Add New Orphan</h2>
+
+    <form id="orphanForm" asp-action="Create" method="post" class="orphan-form">
+        @Html.Partial("_OrphanForm", Model)
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Orphan</button>
+            <a asp-controller="Orphan" asp-action="Index" class="btn btn-secondary">Back to Orphans</a>
+        </div>
+    </form>
+</div>
+
+@await Html.PartialAsync("_OrphanFormScripts")

@@ -1,0 +1,56 @@
+﻿@model AlMabarratDonationWebApp.Application.DTO.SponsorshipSettingsDto
+
+@{
+    ViewData["Title"] = "Sponsorship Settings";
+    Layout = "_AdminLayout";
+}
+
+@section Styles {
+    <link href="~/css/Settings.css" rel="stylesheet" />
+}
+
+<div class="sponsorship-settings-container">
+    <h2 class="settings-title">Update Sponsorship Settings</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="settings-alert success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-action="Index" method="post" class="sponsorship-form" novalidate>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="settings-field">
+            <label asp-for="MinimumAmount">Minimum Custom Amount (USD)</label>
+            <input asp-for="MinimumAmount" type="number" min="1" step="0.01" required />
+            <span asp-validation-for="MinimumAmount" class="field-error"></span>
+        </div>
+
+        <div class="settings-field">
+            <label asp-for="YearlyFull">Full Yearly Sponsorship Amount (USD)</label>
+            <input asp-for="YearlyFull" type="number" min="1" step="0.01" required />
+            <span asp-validation-for="YearlyFull" class="field-error"></span>
+        </div>
+
+        <div class="calculated-options">
+            <label>Auto Calculated Options:</label>
+            <ul class="options-list">
+                <li>Monthly: @Model.Monthly.ToString("C")</li>
+                <li>Seasonal (4 seasons): @Model.Seasonal.ToString("C")</li>
+                <li>Half-Year: @Model.HalfYear.ToString("C")</li>
+            </ul>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="save-settings-btn">
+                <i class="fas fa-save me-2"></i>Save Settings
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,223 @@
+﻿@using AlMabarratDonationWebApp.Application.DTO
+@model AlMabarratDonationWebApp.Application.DTO.CreateSponsorshipRequestDto
+
+@{
+    ViewData["Title"] = "Sponsorship Form";
+    var settings = ViewBag.SponsorshipSettings as SponsorshipSettingsDto;
+}
+
+<section class="bannr-section" style="background-image: url('@Url.Content("~/img/Background_image_2.jpg")'); background-position: center;">
+    <div class="container">
+        <div class="bannr-text">
+            <h2>Orphan Sponsorship Program</h2>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Sponsorship</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="gap our-courses">
+    <div class="container">
+
+        <div class="sponsorship-card card shadow-sm border-start border-success border-3 mb-4">
+            <div class="card-body">
+                <h4 class="card-title text-success mb-3">
+                    <i class="fas fa-info-circle me-2"></i>Sponsorship Plan Rules
+                </h4>
+                <p class="card-text text-muted mb-3">
+                    You are free to choose the amount you want to sponsor, but please note the minimum and suggested amounts below:
+                </p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Minimum sponsorship amount:
+                        <span class="badge bg-success rounded-pill">@settings.MinimumAmount.ToString("C")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Complete yearly sponsorship:
+                        <span class="badge bg-success rounded-pill">@settings.YearlyFull.ToString("C")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Monthly sponsorship:
+                        <span class="badge bg-success rounded-pill">@settings.Monthly.ToString("C")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Seasonal:
+                        <span class="badge bg-success rounded-pill">@settings.Seasonal.ToString("C")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Half-year sponsorship:
+                        <span class="badge bg-success rounded-pill">@settings.HalfYear.ToString("C")</span>
+                    </li>
+                </ul>
+                <p class="card-text text-muted mb-3">
+                    Note that the form you fill is only for one orphan. If you like to sponsor more than one orphan, please fill the form twice.
+                </p>
+            </div>
+        </div>
+
+        <div class="heading">
+            <p>Change a life forever</p>
+            <h2>"The Prophet (PBUH) said:<br>'I and the caretaker of the orphan will be like this in Paradise'"</h2>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="content mx-auto" style="max-width: 100%;">
+                    <p>By filling this form, you're taking the first step to transform an orphan's life.</p>
+                        <form asp-action="Index" method="post" class="content-form">
+
+                            <div class="row">
+
+                                <!-- Age Group -->
+                                <div class="col-lg-6">
+                                    <label class="form-label">Age Group</label>
+                                    <select asp-for="AgeGroup" class="form-control" required>
+                                        <option value="">Select Age Group</option>
+                                        <option value="any">Any</option>
+                                        <option value="0/5">0-5</option>
+                                        <option value="6/10">6-10</option>
+                                        <option value="11/15">11-15</option>
+                                        <option value="16+">16+</option>
+                                    </select>
+                                    <span asp-validation-for="AgeGroup" class="text-danger"></span>
+                                </div>
+
+                                <!-- Gender -->
+                                <div class="col-lg-6">
+                                    <label class="form-label">Gender</label>
+                                    <select asp-for="Gender" class="form-control" required>
+                                        <option value="">Select Gender</option>
+                                        <option>Any</option>
+                                        <option>Male</option>
+                                        <option>Female</option>
+                                    </select>
+                                    <span asp-validation-for="Gender" class="text-danger"></span>
+                                </div>
+
+
+                                <!-- Sponsorship Type -->
+                                <div class="col-lg-6">
+                                    <label class="form-label">Sponsorship Type</label>
+                                    <select asp-for="SponsorshipType" class="form-control" required>
+                                        <option value="">Select Sponsorship Type</option>
+                                        <option>Home Stayed</option>
+                                        @* <option>Education for home stayed (Totally)</option>
+                                        <option>Residents (Partial)</option> *@
+                                        <option>Residents</option>
+                                   
+                                    </select>
+                                    <span asp-validation-for="SponsorshipType" class="text-danger"></span>
+                                </div>
+
+                                <!-- 🔽 Sponsorship Amount -->
+                                <div class="col-lg-6">
+                                    <label class="form-label">Amount (USD)</label>
+                                    <select class="form-control" id="amountSelect" name="Amount" required>
+                                        <option value="">Select Amount</option>
+                                    <option value="@settings.Monthly" data-type="Monthly">@settings.Monthly.ToString("C") (Monthly)</option>
+                                    <option value="@settings.Seasonal" data-type="Seasonal">@settings.Seasonal.ToString("C") (Seasonal)</option>
+                                    <option value="@settings.HalfYear" data-type="HalfYear">@settings.HalfYear.ToString("C") (Half-Year)</option>
+                                    <option value="@settings.YearlyFull" data-type="Yearly">@settings.YearlyFull.ToString("C") (Yearly Full)</option>
+                                    <option value="custom">Other (Custom Amount)</option>
+                                    </select>
+
+                                    <input type="number"
+                                           class="form-control mt-2"
+                                           id="customAmountInput"
+                                           name="CustomAmount"
+                                           placeholder="Enter custom amount"
+                                           min="@settings.MinimumAmount"
+                                           step="0.01"
+                                           style="display: none;" />
+                                    <small class="text-muted">Minimum custom amount: @settings.MinimumAmount.ToString("C")</small>
+                                <input type="hidden" name="PaymentType" id="paymentTypeHidden" />
+
+                                </div>
+
+                                <!-- 🔽 Payment Type -->
+                                <div class="col-lg-6" id="paymentTypeContainer" style="display: none;">
+                                    <label class="form-label">Payment Type</label>
+                                    <select asp-for="PaymentType" class="form-control" required>
+                                    <option value="">Select Payment Type</option>
+                                    <option value="Monthly">Monthly</option>
+                                    <option value="Seasonal">Seasonal (3 Months)</option>
+                                    <option value="HalfYear">Half Year (6 Months)</option>
+                                    <option value="Yearly">Yearly</option>
+                                    </select>
+                                    <span asp-validation-for="PaymentType" class="text-danger"></span>
+                                </div>
+
+                                <!-- 🔽 Description (Optional) -->
+                                <div class="col-lg-12 mt-3">
+                                    <label class="form-label">Description</label>
+                                    <input asp-for="Description"
+                                           class="form-control"
+                                           placeholder="(Optional) e.g., Name, specific conditions" />
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-xl-12 d-flex justify-content-center mt-3">
+                                    <button type="submit" class="btn btn-success px-4 py-2 d-flex align-items-center justify-content-center gap-2">
+                                        <i class="fas fa-hand-holding-heart"></i>
+                                        <span>Submit Sponsorship</span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+                    
+                
+
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success mt-3">@TempData["Success"]</div>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const amountSelect = document.getElementById("amountSelect");
+            const customAmountInput = document.getElementById("customAmountInput");
+            const paymentTypeContainer = document.getElementById("paymentTypeContainer");
+            const paymentTypeSelect = paymentTypeContainer.querySelector("select");
+            const paymentTypeHidden = document.getElementById("paymentTypeHidden");
+
+            function updatePaymentType() {
+                const selectedOption = amountSelect.options[amountSelect.selectedIndex];
+                const selectedValue = amountSelect.value;
+
+                if (selectedValue === "custom") {
+                    customAmountInput.style.display = "block";
+                    customAmountInput.required = true;
+                    paymentTypeContainer.style.display = "block";
+                    paymentTypeSelect.disabled = false;
+                    paymentTypeHidden.value = paymentTypeSelect.value;
+                } else {
+                    customAmountInput.style.display = "none";
+                    customAmountInput.required = false;
+                    paymentTypeContainer.style.display = "none";
+                    paymentTypeSelect.disabled = true;
+                    paymentTypeHidden.value = selectedOption.getAttribute("data-type") || "";
+                }
+            }
+
+            amountSelect.addEventListener("change", updatePaymentType);
+            paymentTypeSelect.addEventListener("change", function () {
+                paymentTypeHidden.value = this.value;
+            });
+
+            updatePaymentType();
+        });
+    </script>
+}
+

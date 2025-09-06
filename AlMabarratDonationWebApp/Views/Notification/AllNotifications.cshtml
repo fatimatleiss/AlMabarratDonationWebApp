@@ -1,0 +1,45 @@
+﻿@model IEnumerable<AlMabarratDonationWebApp.Application.DTO.NotificationDto> 
+
+@{
+    ViewData["Title"] = "All Notifications";
+}
+
+<h2 class="text-2xl font-semibold mb-4">All Notifications</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-gray-600">You have no notifications.</p>
+}
+else
+{
+    <table class="min-w-full bg-white border border-gray-300 shadow-md rounded-lg">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="py-2 px-4 border-b text-left">Title</th>
+                <th class="py-2 px-4 border-b text-left">Message</th>
+                <th class="py-2 px-4 border-b text-left">Date</th>
+                <th class="py-2 px-4 border-b text-left">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var notification in Model)
+            {
+                <tr class="hover:bg-gray-50">
+                    <td class="py-2 px-4 border-b">@notification.Title</td>
+                    <td class="py-2 px-4 border-b">@notification.Message</td>
+                    <td class="py-2 px-4 border-b">@notification.DateCreated.ToString("g")</td>
+                    <td class="py-2 px-4 border-b">
+                        @if (notification.IsRead)
+                        {
+                            <span class="text-green-600 font-semibold">Read</span>
+                        }
+                        else
+                        {
+                            <span class="text-red-600 font-semibold">Unread</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

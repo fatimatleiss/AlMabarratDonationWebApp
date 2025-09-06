@@ -1,0 +1,152 @@
+﻿
+@model IEnumerable<AlMabarratDonationWebApp.Application.DTO.CampaignDto>
+
+@{
+    ViewData["Title"] = "Campaign Page";
+}
+
+<section class="bannr-section" style="background-image: url('@Url.Content("~/img/background-navigating.jpg")'); background-position: center;">
+    <div class="container">
+        <div class="bannr-text">
+            <h2 class="text-white mb-3">Our Campaigns</h2>
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index" class="text-white">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Campaign" asp-action="History" class="text-white-50">Completed Campaigns</a>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="gap py-5" style="background-color: #f9f9f9;">
+    <div class="container">
+        <div class="row">
+            @foreach (var campaign in Model)
+            {
+                var imageUrl = campaign.MediaURLs?.Split(',').FirstOrDefault()?.Trim();
+                if (string.IsNullOrEmpty(imageUrl))
+                {
+                    imageUrl = "https://via.placeholder.com/404x285?text=Campaign+Image";
+                }
+
+                var progress = campaign.TargetAmount > 0
+                    ? (int)((campaign.CurrentAmount / campaign.TargetAmount) * 100)
+                    : 0;
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="campaigns">
+                        <div class="donate-now">
+                            <figure>
+                                <img src="@imageUrl" alt="@campaign.Title" class="img-fluid" />
+                            </figure>
+                            <!-- Donate button triggers modal -->
+                            <button class="btn btn-primary" onclick="openDonateModal(@campaign.CampaignID, '@campaign.Title')">Donate Now</button>
+
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: @progress%" aria-valuenow="@progress" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="text-center mt-2 mb-3 small text-muted">@progress% funded</div>
+                        </div>
+
+                        <div class="campaigns-text">
+                            <h5>
+                                <a asp-controller="Campaign" asp-action="Details" asp-route-id="@campaign.CampaignID">
+                                    @campaign.Title
+                                </a>
+                            </h5>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-tag me-1"></i> @campaign.Category |
+                                <i class="fas fa-map-marker-alt me-1"></i> @campaign.Country
+                            </p>
+                            <p class="text-secondary">
+                                @(campaign.Description?.Length > 100 ? campaign.Description.Substring(0, 100) + "..." : campaign.Description)
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <span><strong>@campaign.CurrentAmount.ToString("C")</strong> Raised</span>
+                                <span>Goal: <strong>@campaign.TargetAmount.ToString("C")</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="donateModal" tabindex="-1" aria-labelledby="donateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <form id="donateForm">
+            <div class="modal-content pretty-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="donateModalLabel">💛 Donate to This Campaign</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="campaignId" name="campaignId" />
+                    <div class="form-floating mb-3">
+                        <input type="number" name="amount" id="amount" min="1" class="form-control" placeholder="Amount in USD" required />
+                        <label for="amount">Amount in USD</label>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="submit" class="btn btn-warning w-100 fw-semibold shadow-sm">Proceed to Payment</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        // When "Donate Now" button is clicked, show modal and set campaign id
+        function openDonateModal(campaignId) {
+            document.getElementById('campaignId').value = campaignId;
+            // Reset amount input value
+            document.getElementById('amount').value = '';
+            var donateModal = new bootstrap.Modal(document.getElementById('donateModal'));
+            donateModal.show();
+        }
+
+        // Handle form submission and create Stripe checkout session
+        document.getElementById('donateForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const campaignId = document.getElementById('campaignId').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid donation amount.');
+                return;
+            }
+
+            const response = await fetch('/Campaign/CreateStripeSession', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({ campaignId: parseInt(campaignId), amount: amount })
+            });
+
+            if (!response.ok) {
+                alert('Failed to create payment session.');
+                return;
+            }
+
+            const result = await response.json();
+            const stripe = Stripe('pk_test_51RKdmjRo5gCV8Pmftdd26AxTE2w9Q9PzQoy8b71xLt11DOCtxHksmiPS7I34GSL9EyqYn4SWOO5XopAlWXgU4gLy00GMSYlTHY'); // Replace with your real public key
+
+            const { error } = await stripe.redirectToCheckout({ sessionId: result.sessionId });
+
+            if (error) {
+                alert(error.message);
+            }
+        });
+    </script>
+}
+

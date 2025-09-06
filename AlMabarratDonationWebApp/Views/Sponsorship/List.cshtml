@@ -1,0 +1,131 @@
+﻿@model List<AlMabarratDonationWebApp.Application.DTO.SponsorshipDto>
+
+@{
+    Layout = User.IsInRole("Admin") ? "~/Views/Shared/_AdminLayout.cshtml" : "~/Views/Shared/_StaffLayout.cshtml";
+    var currentStatus = ViewBag.CurrentStatus as string ?? "Active";
+}
+
+<div class="container-fluid px-3">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 col-xl-8">
+            <div class="card shadow-sm my-5 rounded-4 border-0">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold mb-0" style="font-size:2rem;">All Sponsorships</h2>
+                        <form method="get" asp-action="List" class="d-flex align-items-center gap-2">
+                            <label for="statusFilter" class="form-label mb-0 fw-semibold text-secondary">Show:</label>
+                            <select id="statusFilter" name="status" class="form-select form-select-sm w-auto rounded-3" onchange="this.form.submit()" style="min-width:120px;">
+                                <option value="Active" selected="@(currentStatus == "Active" ? "selected" : null)">Active</option>
+                                <option value="Pending" selected="@(currentStatus == "Pending" ? "selected" : null)">Paused</option>
+                                <option value="Cancelled" selected="@(currentStatus == "Cancelled" ? "selected" : null)">Cancelled</option>
+                            </select>
+                        </form>
+                    </div>
+
+                    <div class="table-responsive rounded-3">
+                        <table class="table table-bordered align-middle mb-0 shadow-sm" style="background-color:#fff;">
+                            <thead class="table-light">
+                                <tr style="font-size:1rem;">
+                                    <th class="fw-semibold">ID</th>
+                                    <th class="fw-semibold">Donor Name</th>
+                                    <th class="fw-semibold">Orphan Name</th>
+                                    <th class="fw-semibold">Amount</th>
+                                    <th class="fw-semibold">Type</th>
+                                    <th class="fw-semibold">Payment Type</th>
+                                    <th class="fw-semibold">Status</th>
+                                    <th class="fw-semibold">Date</th>
+                                    <th class="fw-semibold text-center">Pause</th>
+                                    <th class="fw-semibold text-center">Cancel</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Count == 0)
+                                {
+                                    <tr>
+                                        <td colspan="10" class="text-center text-secondary py-4" style="font-size:1.1rem;">
+                                            No sponsorships found for the selected status.
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    foreach (var s in Model)
+                                    {
+                                        <tr class="table-row-hover">
+                                            <td>@s.SponsorshipID</td>
+                                            <td>@s.DonorName</td>
+                                            <td>@s.Orphan?.FullName</td>
+                                            <td>@s.Amount?.ToString("C")</td>
+                                            <td>@s.SponsorshipType</td>
+                                            <td>@s.PaymentType</td>
+                                            <td>
+                                                <span class="badge rounded-pill
+                                                    @(s.Status == "Active" ? "bg-success" :
+                                                      s.Status == "Pending" ? "bg-warning text-dark" :
+                                                      s.Status == "Cancelled" ? "bg-danger" : "bg-secondary")">
+                                                    @s.Status
+                                                </span>
+                                            </td>
+                                            <td>@s.DateAssigned?.ToString("yyyy-MM-dd")</td>
+                                            <td class="text-center">
+                                                <form asp-action="TogglePause" method="post" style="display:inline;">
+                                                    <input type="hidden" name="id" value="@s.SponsorshipID" />
+                                                    <button type="submit"
+                                                            class="btn btn-sm px-3 fw-semibold"
+                                                            style="background-color: #fff9c4; color: #6d5500; border: 1px solid #ffe082; border-radius: 16px;"
+                                                    @(s.IsDeleted ? "disabled" : null)>
+                                                        @(s.IsPaused ? "Resume" : "Pause")
+                                                    </button>
+                                                </form>
+                                            </td>
+                                            <td class="text-center">
+                                                @if (!s.IsDeleted)
+                                                {
+                                                    <form asp-action="Cancel" method="post" style="display:inline;">
+                                                        <input type="hidden" name="id" value="@s.SponsorshipID" />
+                                                        <button type="submit"
+                                                                class="btn btn-sm px-3 fw-semibold"
+                                                                style="background-color: #ffe6e6; color: #b71c1c; border: 1px solid #e57373; border-radius: 16px;">
+                                                            Cancel
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <button type="button"
+                                                            class="btn btn-sm px-3 fw-semibold"
+                                                            disabled
+                                                            style="background-color: #ffe6e6; color: #b71c1c; border: 1px solid #e57373; border-radius: 16px;">
+                                                        Cancelled
+                                                    </button>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-select:focus {
+        border-color: #a5d3fa !important;
+        box-shadow: 0 0 0 0.12rem #99cfff47 !important;
+    }
+    /* Optional: Animate dropdown on hover */
+    #statusFilter:hover {
+        background: #eaf4ff !important;
+        transition: background 0.2s;
+    }
+
+    .table-row-hover:hover {
+        background-color: #fafafa;
+        transition: background 0.2s;
+    }
+</style>

@@ -1,0 +1,135 @@
+﻿/* Sponsorship Settings Form - Specific Styles */
+.sponsorship-settings-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.settings-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    font-weight: 600;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+/* Alert Styles */
+.settings-alert {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+    .settings-alert.success {
+        background-color: #d5f5e3;
+        color: #27ae60;
+        border: 1px solid #a3e4d7;
+    }
+
+/* Form Elements */
+.sponsorship-form {
+    margin-top: 1.5rem;
+}
+
+.settings-field {
+    margin-bottom: 1.5rem;
+}
+
+    .settings-field label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #34495e;
+    }
+
+.sponsorship-form input[type="number"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: #f8f9fa;
+    transition: all 0.2s;
+}
+
+    .sponsorship-form input[type="number"]:focus {
+        border-color: #95a5a6;
+        background-color: white;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(149, 165, 166, 0.2);
+    }
+
+.field-error {
+    color: #e74c3c;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Calculated Options */
+.calculated-options {
+    margin: 2rem 0;
+}
+
+    .calculated-options label {
+        font-weight: 500;
+        color: #34495e;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+.options-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+    .options-list li {
+        padding: 0.75rem 1rem;
+        background-color: #f8f9fa;
+        border: 1px solid #ecf0f1;
+        color: #2c3e50;
+    }
+
+        .options-list li:not(:last-child) {
+            border-bottom: none;
+        }
+
+/* Save Button */
+.save-settings-btn {
+    background-color: #27ae60;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+    .save-settings-btn:hover {
+        background-color: #219653;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sponsorship-settings-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+}
+.form-actions {
+    text-align: center; /* This will center the button */
+    margin-top: 1.5rem;
+}

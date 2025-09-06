@@ -1,0 +1,480 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value> À propos</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="SectionTitle" xml:space="preserve">
+    <value> Découvrez la véritable histoire d'Al-Mabarrat</value>
+  </data>
+  <data name="SectionWelcome" xml:space="preserve">
+    <value>Bienvenue à l'Association caritative Al-Mabarrat</value>
+  </data>
+  <data name="Paragraph1" xml:space="preserve">
+    <value>L'Association caritative Al Mabarrat a été fondée avec une mission profonde :
+protéger, éduquer et élever les membres les plus vulnérables de la société – les orphelins et les enfants défavorisés.
+Fondée sur les valeurs de miséricorde, de justice et d’autonomisation, Al Mabarrat a commencé comme une initiative modeste
+et est devenue un mouvement national à travers le Liban, offrant un abri, une éducation, des soins de santé et de l'espoir à des milliers de personnes.
+Au fil des années, Al Mabarrat s'est étendue au-delà des orphelinats et a établi :
+- Des écoles – Offrant une éducation gratuite et de haute qualité aux orphelins et aux enfants nécessiteux.
+- Des centres de formation professionnelle – Enseignant des compétences telles que la menuiserie, les soins infirmiers et l'informatique pour garantir l'autonomie.
+- Des cliniques médicales – Offrant des soins de santé gratuits aux familles pauvres.
+- Des programmes sociaux – Soutenant les veuves, les réfugiés et les communautés en difficulté.
+Un héritage d’amour
+Aujourd’hui, Al Mabarrat n’est pas seulement une organisation – c’est une famille. Des milliers d'enfants qui n'avaient aucun avenir sont aujourd’hui médecins,
+ingénieurs, enseignants et leaders, brisant le cycle de la pauvreté. Chaque repas servi, chaque livre donné, et
+chaque étreinte partagée portent cette vision :
+"Aucun enfant laissé derrière."
+Let me know if you’d like any refinements!
+</value>
+  </data>
+  <data name="List1" xml:space="preserve">
+    <value> Soins et abris pour orphelins</value>
+  </data>
+  <data name="List2" xml:space="preserve">
+    <value> Programmes d'éducation gratuits</value>
+  </data>
+  <data name="List3" xml:space="preserve">
+    <value> Formation professionnelle</value>
+  </data>
+  <data name="List4" xml:space="preserve">
+    <value>Aide médicale pour les familles</value>
+  </data>
+  <data name="List5" xml:space="preserve">
+    <value>Initiatives de soutien communautaire</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Lire notre histoire</value>
+  </data>
+  <data name="FounderImageAlt" xml:space="preserve">
+    <value>Sayyed Mohammad Hussein Fadlallah</value>
+  </data>
+  <data name="FounderTitle" xml:space="preserve">
+    <value>Sayyed Mohammad Hussein Fadlallah</value>
+  </data>
+  <data name="FounderParagraph" xml:space="preserve">
+    <value>Sayyed Fadlallah était non seulement un érudit musulman renommé, mais aussi un humaniste convaincu de l'importance de l'éducation, de la compassion et de la justice pour l'émancipation de la société. Son œuvre continue de façonner le parcours d'Al Mabarrat.</value>
+  </data>
+  <data name="FounderVision" xml:space="preserve">
+    <value> "Ma vision était de construire des institutions qui protègent la dignité, combattent l'ignorance et soutiennent les plus démunis—en particulier les orphelins."</value>
+  </data>
+  <data name="StatOrphansTitle" xml:space="preserve">
+    <value>Orphelins pris en charge</value>
+  </data>
+  <data name="StatOrphansHover" xml:space="preserve">
+    <value>Orphelins</value>
+  </data>
+  <data name="StatDisabilitiesTitle" xml:space="preserve">
+    <value> Personnes handicapées</value>
+  </data>
+  <data name="StatDisabilitiesHover" xml:space="preserve">
+    <value> Personnes handicapées</value>
+  </data>
+  <data name="StatSchoolsTitle" xml:space="preserve">
+    <value> Écoles académiques</value>
+  </data>
+  <data name="StatSchoolsHover" xml:space="preserve">
+    <value> Écoles académiques</value>
+  </data>
+  <data name="StatVocationalTitle" xml:space="preserve">
+    <value>Instituts professionnels</value>
+  </data>
+  <data name="StatVocationalHover" xml:space="preserve">
+    <value>Instituts professionnels</value>
+  </data>
+  <data name="SectionTitle2" xml:space="preserve">
+    <value>Institutions d'Al-Mabarrat</value>
+  </data>
+  <data name="TabWelfare" xml:space="preserve">
+    <value>Institutions de Bien-être</value>
+  </data>
+  <data name="TabEducation" xml:space="preserve">
+    <value> Institutions éducatives</value>
+  </data>
+  <data name="TabSpecialized" xml:space="preserve">
+    <value>Institutions spécialisées</value>
+  </data>
+  <data name="TabVocational" xml:space="preserve">
+    <value>Institutions professionnelles</value>
+  </data>
+  <data name="TabHealth" xml:space="preserve">
+    <value> Institutions de santé</value>
+  </data>
+  <data name="WelfareTitle" xml:space="preserve">
+    <value>Institutions de bienfaisance</value>
+  </data>
+  <data name="Welfare1" xml:space="preserve">
+    <value>Centre Imam Khoue (Beyrouth – Doha : 1977)</value>
+  </data>
+  <data name="Welfare2" xml:space="preserve">
+    <value>Centre Imam Zain Al-Abidin (Békaa – Hermel : 1986)</value>
+  </data>
+  <data name="Welfare3" xml:space="preserve">
+    <value>Centre Imam Ali (Sud – Ma'aroub : 1991)</value>
+  </data>
+  <data name="Welfare4" xml:space="preserve">
+    <value>Centre Sayyida Maryam (Sud – Jwaya : 1994)</value>
+  </data>
+  <data name="Welfare5" xml:space="preserve">
+    <value>Centre Sayyida Khadija Al-Kubra (Beyrouth – Bir Hassan : 1996)</value>
+  </data>
+  <data name="Welfare6" xml:space="preserve">
+    <value>Centre Prophète Ibrahim (Sud – Khiam : 2005)</value>
+  </data>
+  <data name="Welfare7" xml:space="preserve">
+    <value>Centre Imam Al-Rida (Sud – Nabatieh : 2007)</value>
+  </data>
+  <data name="Welfare8" xml:space="preserve">
+    <value>Centre Prophète Youssef (Beyrouth – Doha : 2008)</value>
+  </data>
+  <data name="Welfare9" xml:space="preserve">
+    <value>Centre Imam Al-Hadi pour handicapés (Beyrouth – Bir Hassan : 1988)</value>
+  </data>
+  <data name="Welfare10" xml:space="preserve">
+    <value>Centre Al-Kheir (Sud – Bint Jbeil : 2011)</value>
+  </data>
+  <data name="Welfare11" xml:space="preserve">
+    <value>Centre Al-Hawraa (Békaa – Ali Al-Nahri : 2016)</value>
+  </data>
+  <data name="Institutions_Education_AlKawthar" xml:space="preserve">
+    <value>École secondaire Al-Kawthar (Beyrouth – Aéroport: 1996)</value>
+  </data>
+  <data name="Institutions_Education_ImamHassan" xml:space="preserve">
+    <value>École secondaire Imam Hassan (Beyrouth – Al-Ruwais: 1992)</value>
+  </data>
+  <data name="Institutions_Education_AlMujtaba" xml:space="preserve">
+    <value>École secondaire Al-Mujtaba (Beyrouth – Hayy Al-Sellom: 1991) </value>
+  </data>
+  <data name="Institutions_Education_AlAbrar" xml:space="preserve">
+    <value>École Al-Abrar (Beyrouth – Doha, Khaldeh: 1981)</value>
+  </data>
+  <data name="Institutions_Education_ImamJaafar" xml:space="preserve">
+    <value>École Imam Jaafar Al-Sadiq (Sud – Jwaya: 1992)</value>
+  </data>
+  <data name="Institutions_Education_ImamAli" xml:space="preserve">
+    <value>École Imam Ali (Sud – Ma'aroub: 1991) </value>
+  </data>
+  <data name="Institutions_Education_AlRahma" xml:space="preserve">
+    <value>École secondaire Al-Rahma (Sud – Nabatieh: 2001)</value>
+  </data>
+  <data name="Institutions_Education_AlIshraq" xml:space="preserve">
+    <value>École Al-Ishraq (Sud – Bint Jbeil: 2002)</value>
+  </data>
+  <data name="Institutions_Education_IssaBinMaryam" xml:space="preserve">
+    <value>École Issa Bin Maryam (Sud – Khiam: 2002) </value>
+  </data>
+  <data name="Institutions_Education_ImamJawad" xml:space="preserve">
+    <value>École secondaire Imam Jawad (Békaa – Ali Al-Nahri: 1990) </value>
+  </data>
+  <data name="Institutions_Education_AlBashaer" xml:space="preserve">
+    <value>École secondaire Al-Bashaer (Békaa – Dours: 2000) </value>
+  </data>
+  <data name="Institutions_Education_MessengerOfLove" xml:space="preserve">
+    <value>École MÉcole Messenger of Love (Mont-Liban – Jbeil: 2008) essenger of Love (Mont-Liban – Jbeil: 2008) </value>
+  </data>
+  <data name="Institutions_Specialized_ImamAlHadi" xml:space="preserve">
+    <value>Institution Imam Al-Hadi (Beyrouth – Route de l’aéroport : 1988) </value>
+  </data>
+  <data name="Institutions_Specialized_AlNour" xml:space="preserve">
+    <value>École Al-Nour pour les aveugles </value>
+  </data>
+  <data name="Institutions_Specialized_AlBayan" xml:space="preserve">
+    <value>École Al-Bayan pour troubles du langage et de la communication </value>
+  </data>
+  <data name="Institutions_Vocational_DarAlSadeq" xml:space="preserve">
+    <value>Dar Al-Sadeq pour l’éducation (Beyrouth – Bir Hassan: 1995) </value>
+  </data>
+  <data name="Institutions_Vocational_AlHadi" xml:space="preserve">
+    <value>École Technique Al-Hadi (Beyrouth – Bir Hassan: 2002) </value>
+  </data>
+  <data name="Institutions_Vocational_AlBatoul" xml:space="preserve">
+    <value>Institut Technique Al-Batoul pour Filles (Sud – Jwaya: 2006) </value>
+  </data>
+  <data name="Institutions_Health_Bahman" xml:space="preserve">
+    <value>Hôpital Bahman (Beyrouth – Haret Hreik: 1999) </value>
+  </data>
+  <data name="Institutions_Health_AlAbbas" xml:space="preserve">
+    <value>Centre de Santé Sociale Al-Abbas (Sud – Yater: 2003) </value>
+  </data>
+  <data name="Institutions_Health_ImamHusseinDispensary" xml:space="preserve">
+    <value>Dispensaire Médical Imam Hussein (Békaa – Jalala: 2004) </value>
+  </data>
+  <data name="Institutions_Health_SayyidaZahraa" xml:space="preserve">
+    <value>Centre de Santé et Social Sayyida Zahraa – Dar Al-Aman pour les personnes âgées (Sud – Al-Abbassieh: 2007) </value>
+  </data>
+  <data name="CoreValues_Title" xml:space="preserve">
+    <value>Nos Valeurs Fondamentales </value>
+  </data>
+  <data name="CoreValues_Intro" xml:space="preserve">
+    <value>À Al-Mabarrat, nos valeurs guident tout ce que nous faisons — de l'éducation et des soins à l'engagement communautaire. Ces principes définissent notre engagement envers l'humanité et le service. </value>
+  </data>
+  <data name="CoreValues_Compassion_Desc" xml:space="preserve">
+    <value>Nous nous soucions profondément des personnes vulnérables, en particulier des orphelins et des familles dans le besoin. </value>
+  </data>
+  <data name="CoreValues_CommunityService_Title" xml:space="preserve">
+    <value>Service Communautaire </value>
+  </data>
+  <data name="CoreValues_Quote" xml:space="preserve">
+    <value>« N'est pas croyant celui dont le ventre est plein alors que son voisin a faim. » – Prophète Muhammad (PBSL) </value>
+  </data>
+  <data name="Institutions_Vocational_Sakinah" xml:space="preserve">
+    <value>Institut Technique Sayyida Sakinah (Beyrouth – Bir Hassan: 2003) </value>
+  </data>
+  <data name="Institutions_Vocational_AliAkbar" xml:space="preserve">
+    <value>Institut Technique Ali Akbar (Beyrouth – Khaldeh: 1992) </value>
+  </data>
+  <data name="Institutions_Vocational_HealthSciences" xml:space="preserve">
+    <value>Institut Al-Mabarrat des Sciences de la Santé (Beyrouth – Haret Hreik: 1994) </value>
+  </data>
+  <data name="Institutions_Specialized_AlRaja" xml:space="preserve">
+    <value>École Al-Raja pour les sourds </value>
+  </data>
+  <data name="Institutions_Vocational_AlQassem" xml:space="preserve">
+    <value>Institut Technique Al-Qassem (Beyrouth – Khaldeh: 2004) </value>
+  </data>
+  <data name="Institutions_Education_ImamKadhim" xml:space="preserve">
+    <value>École Imam Kadhim (Békaa – Ali Al-Nahri: 1999) </value>
+  </data>
+  <data name="Institutions_Education_ImamBaqir" xml:space="preserve">
+    <value>École secondaire Imam Baqir (Békaa – Hermel: 1986) </value>
+  </data>
+  <data name="Institutions_Education_ImamHussein" xml:space="preserve">
+    <value>École Imam Hussein (Ouest Békaa – Sohmor: 1999) </value>
+  </data>
+  <data name="CoreValues_EquityInclusion_Title" xml:space="preserve">
+    <value>Équité et Inclusion </value>
+  </data>
+  <data name="CoreValues_Compassion_Title" xml:space="preserve">
+    <value>Compassion </value>
+  </data>
+  <data name="CoreValues_Integrity_Title" xml:space="preserve">
+    <value>Intégrité </value>
+  </data>
+  <data name="CoreValues_Integrity_Desc" xml:space="preserve">
+    <value>Nous défendons l'honnêteté, la transparence et la responsabilité dans tout ce que nous faisons. 
+
+</value>
+  </data>
+  <data name="CoreValues_Education_Title" xml:space="preserve">
+    <value>Éducation </value>
+  </data>
+  <data name="CoreValues_Education_Desc" xml:space="preserve">
+    <value>Nous donnons du pouvoir aux vies par l'apprentissage, la croissance et les opportunités. </value>
+  </data>
+  <data name="CoreValues_CommunityService_Desc" xml:space="preserve">
+    <value>Nous servons la communauté avec amour, dignité et dévouement. </value>
+  </data>
+  <data name="CoreValues_EquityInclusion_Desc" xml:space="preserve">
+    <value>Nous respectons la dignité et les droits de chaque individu de manière égale. </value>
+  </data>
+  <data name="Partners_Title" xml:space="preserve">
+    <value>Partenaires et Soutiens
+</value>
+  </data>
+  <data name="Partners_Intro" xml:space="preserve">
+    <value>L'Association Al Mabarrat est fièrement affiliée à de nombreux organismes, réseaux et conseils nationaux et internationaux.
+</value>
+  </data>
+  <data name="Partner_LebaneseEconomicCouncil" xml:space="preserve">
+    <value>Conseil économique et social libanais
+</value>
+  </data>
+  <data name="Partner_NationalCouncilSocialServices" xml:space="preserve">
+    <value>Conseil national des services sociaux
+</value>
+  </data>
+  <data name="Partner_TeachersSyndicate" xml:space="preserve">
+    <value>Syndicat des enseignants
+</value>
+  </data>
+  <data name="Partner_ArabScoutOrganization" xml:space="preserve">
+    <value>Organisation arabe des scouts
+</value>
+  </data>
+  <data name="Partner_LebanonScoutFederation" xml:space="preserve">
+    <value>Fédération des scouts du Liban
+</value>
+  </data>
+  <data name="Partner_CompensationFundBoard" xml:space="preserve">
+    <value>Conseil d'administration du Fonds d'indemnisation
+</value>
+  </data>
+  <data name="Partner_UNESCOAssociatedSchools" xml:space="preserve">
+    <value>Réseau des écoles associées à l'UNESCO
+</value>
+  </data>
+  <data name="Partner_NationalCommissionLebaneseWomen" xml:space="preserve">
+    <value>Commission nationale pour la femme libanaise
+</value>
+  </data>
+  <data name="Partner_NationalCommissionDisabilities" xml:space="preserve">
+    <value>Commission nationale pour les personnes handicapées
+</value>
+  </data>
+  <data name="Partner_ArabNetworkCivilSociety" xml:space="preserve">
+    <value>Réseau arabe des organisations de la société civile
+</value>
+  </data>
+  <data name="Partner_LebaneseFederationDisabledSports" xml:space="preserve">
+    <value>Fédération libanaise des sports pour handicapés
+</value>
+  </data>
+  <data name="Partner_NetworkVolunteerAssociations" xml:space="preserve">
+    <value>Réseau des associations de bénévoles
+</value>
+  </data>
+  <data name="Partner_CurriculumRevisionCERD" xml:space="preserve">
+    <value>Comité de révision des programmes – CERD
+</value>
+  </data>
+  <data name="Partner_IslamicEducationalForum" xml:space="preserve">
+    <value>Forum de coordination des institutions éducatives islamiques
+
+</value>
+  </data>
+  <data name="PhotoArchive_Intro" xml:space="preserve">
+    <value>Servir l'humanité </value>
+  </data>
+  <data name="PhotoArchive_Heading" xml:space="preserve">
+    <value>Archives Photos </value>
+  </data>
+  <data name="Partner_CoordinationCommitteeAutism" xml:space="preserve">
+    <value>Comité de coordination des organisations de l'autisme
+</value>
+  </data>
+  <data name="Partner_WorldFederationMuslimScouts" xml:space="preserve">
+    <value>Fédération mondiale des scouts musulmans
+</value>
+  </data>
+  <data name="Partner_UnionPrivateEducational" xml:space="preserve">
+    <value>Union des institutions éducatives privées
+</value>
+  </data>
+  <data name="Partner_HigherCouncilChildhood" xml:space="preserve">
+    <value>Haut conseil de l'enfance
+</value>
+  </data>
+  <data name="Partner_UnionIntellectualDisability" xml:space="preserve">
+    <value>Union des associations pour la déficience intellectuelle
+</value>
+  </data>
+</root>

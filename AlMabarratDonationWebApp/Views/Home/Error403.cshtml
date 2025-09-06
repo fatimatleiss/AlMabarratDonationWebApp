@@ -1,0 +1,89 @@
+﻿
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+    ViewBag.Title = "Access Denied";
+}
+<div class="error-container">
+    <span class="error-icon"><i class="fa-solid fa-circle-exclamation"></i></span>
+    <div class="error-title">Access Denied</div>
+    <div class="error-lead">Sorry, you are <b class="text-danger">not authorized</b> to view this page.</div>
+    <div class="error-desc">
+        If you believe this is an error, please contact the website administrator or try logging in with the correct account.
+    </div>
+    <a href="@Url.Action("Index", "Home")" class="error-btn">
+        <i class="fa-solid fa-house"></i> Go Back Home
+    </a>
+</div>
+
+<style>
+    .error-container {
+        min-height: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .error-icon {
+        font-size: 4rem;
+        color: #e53e3e;
+        margin-bottom: 10px;
+    }
+
+    .error-title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #e53e3e;
+        margin-bottom: 12px;
+    }
+
+    .error-lead {
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+        color: #222;
+    }
+
+    .error-desc {
+        font-size: 1rem;
+        color: #666;
+        margin-bottom: 26px;
+    }
+
+    .error-btn {
+        padding: 12px 32px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        background: #218838;
+        color: white;
+        border: none;
+        outline: none;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .error-btn:hover {
+            background: #145522;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    @@media (max-width: 768px) {
+        .error-title
+
+    {
+        font-size: 2rem;
+    }
+
+    .error-lead {
+        font-size: 1rem;
+    }
+
+    }
+</style>

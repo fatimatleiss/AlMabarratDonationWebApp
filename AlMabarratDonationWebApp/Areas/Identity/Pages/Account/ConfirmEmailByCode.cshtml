@@ -1,0 +1,201 @@
+﻿@page
+@model ConfirmEmailByCodeModel
+@{
+    ViewData["Title"] = "Confirm Your Email";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #e8f5e9;
+            --dark-green: #1b5e20;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+            .header h1 {
+                color: var(--primary-green);
+                font-size: 28px;
+                font-weight: 600;
+                margin-bottom: 15px;
+            }
+
+        .email-icon {
+            font-size: 60px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            color: var(--text-dark);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .status-message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .btn-login {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+            .btn-login:hover {
+                background-color: var(--dark-green);
+                transform: translateY(-2px);
+            }
+
+        .resend-link {
+            color: var(--primary-green);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+            .resend-link:hover {
+                text-decoration: underline;
+            }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        @@media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="email-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </div>
+            <h1>Confirm Your Email</h1>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.StatusMessage))
+        {
+            <div class="status-message @(Model.StatusMessage.Contains("Error") ? "alert-danger" : "alert-success")">
+                @Model.StatusMessage
+            </div>
+        }
+
+        <div class="instructions">
+            <p>We've sent a confirmation link to your email address.</p>
+            <p>Please check your inbox and click the link to verify your account.</p>
+        </div>
+
+        <button type="button" class="btn-login" onclick="window.location.href='/Account/Login'">
+            Go to Login
+        </button>
+
+        <div>
+            <a id="resend-confirmation" class="resend-link">Didn't receive the email? Resend confirmation</a>
+        </div>
+
+        <div class="footer">
+            <p>If you didn't request this, please ignore the email.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('resend-confirmation')?.addEventListener('click', function () {
+            const email = '@Model.Input.Email';
+
+            if (!email) {
+                alert('Email not found. Please try registering again.');
+                return;
+            }
+
+            fetch('/Account/ResendEmailConfirmation?email=' + encodeURIComponent(email))
+                .then(response => {
+                    if (response.ok) {
+                        alert('Confirmation email resent successfully! Please check your inbox.');
+                    } else {
+                        alert('Error resending confirmation email. Please try again later.');
+                    }
+                })
+                .catch(() => {
+                    alert('Network error. Please check your connection and try again.');
+                });
+        });
+    </script>
+</body>
+</html>

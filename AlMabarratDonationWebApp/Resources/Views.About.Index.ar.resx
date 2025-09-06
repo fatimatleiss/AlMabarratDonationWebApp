@@ -1,0 +1,526 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>من نحن </value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الصفحة الرئيسية</value>
+  </data>
+  <data name="SectionTitle" xml:space="preserve">
+    <value>تعرف على التاريخ الحقيقي للمبرات</value>
+  </data>
+  <data name="SectionWelcome" xml:space="preserve">
+    <value>مرحبًا بكم في جمعية المبرات الخيرية</value>
+  </data>
+  <data name="Paragraph1" xml:space="preserve">
+    <value>تأسست جمعية المبرات الخيرية برسالة عميقة: حماية وتعليم والارتقاء بأكثر أفراد المجتمع ضعفًا - الأيتام والأطفال المحرومين. انطلاقًا من قيم الرحمة والعدل والتمكين، بدأت المبرات كمبادرة متواضعة ونمت لتصبح حركة وطنية في جميع أنحاء لبنان، توفر المأوى والتعليم والرعاية الصحية والأمل للآلاف.
+
+على مر السنين، توسعت المبرات لتتجاوز دور الأيتام، حيث أنشأت:
+
+المدارس - توفر تعليمًا مجانيًا وعالي الجودة للأيتام والأطفال المحتاجين.
+
+مراكز التدريب المهني - تُدرّس مهارات مثل النجارة والتمريض وتكنولوجيا المعلومات لضمان الاكتفاء الذاتي.
+
+العيادات الطبية - تقدم رعاية صحية مجانية للأسر الفقيرة.
+
+البرامج الاجتماعية - تدعم الأرامل واللاجئين والمجتمعات المتعثرة.
+
+إرث من الحب. اليوم، لم تعد المبرات مجرد منظمة - بل هي عائلة. آلاف الأطفال الذين كانوا بلا مستقبل في الماضي هم الآن أطباء ومهندسون ومعلمون وقادة، يكسرون دائرة الفقر. كل وجبة يتم تقديمها، وكل كتاب يتم إهداؤه، وكل عناق يتم مشاركته يحمل في طياته الرؤية: "لن نترك أي طفل خلفنا".</value>
+  </data>
+  <data name="List1" xml:space="preserve">
+    <value> رعاية الأيتام والمأوى</value>
+  </data>
+  <data name="List2" xml:space="preserve">
+    <value> برامج التعليم المجانية</value>
+  </data>
+  <data name="List3" xml:space="preserve">
+    <value>التدريب المهني</value>
+  </data>
+  <data name="List4" xml:space="preserve">
+    <value>المساعدات الطبية للعائلات</value>
+  </data>
+  <data name="List5" xml:space="preserve">
+    <value>اقرأ تاريخنا</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>اقرأ تاريخنا</value>
+  </data>
+  <data name="FounderImageAlt" xml:space="preserve">
+    <value>السيد محمد حسين فضل الله</value>
+  </data>
+  <data name="FounderTitle" xml:space="preserve">
+    <value> السيد محمد حسين فضل الله</value>
+  </data>
+  <data name="FounderParagraph" xml:space="preserve">
+    <value>لم يكن السيد فضل الله عالمًا إسلاميًا بارزًا فحسب، بل كان أيضًا إنسانيًا يؤمن بتمكين المجتمع من خلال التعليم والرحمة والعدالة. ولا يزال عمله يُشكل مسار المبرات.</value>
+  </data>
+  <data name="FounderVision" xml:space="preserve">
+    <value>"كانت رؤيتي هي بناء مؤسسات تحمي الكرامة، وتحارب الجهل، وتدعم المحرومين - وخاصة الأيتام."</value>
+  </data>
+  <data name="StatOrphansTitle" xml:space="preserve">
+    <value> الأيتام تحت الرعاية</value>
+  </data>
+  <data name="StatOrphansHover" xml:space="preserve">
+    <value>الأيتام</value>
+  </data>
+  <data name="StatDisabilitiesTitle" xml:space="preserve">
+    <value> الأشخاص ذوو الإعاقة</value>
+  </data>
+  <data name="StatDisabilitiesHover" xml:space="preserve">
+    <value> الأشخاص ذوو الإعاقة</value>
+  </data>
+  <data name="StatSchoolsTitle" xml:space="preserve">
+    <value>المدارس الأكاديمية</value>
+  </data>
+  <data name="StatSchoolsHover" xml:space="preserve">
+    <value>المدارس الأكاديمية</value>
+  </data>
+  <data name="StatVocationalTitle" xml:space="preserve">
+    <value>المعاهد المهنية</value>
+  </data>
+  <data name="StatVocationalHover" xml:space="preserve">
+    <value>المعاهد المهنية</value>
+  </data>
+  <data name="SectionTitle2" xml:space="preserve">
+    <value>مؤسسات المبرات</value>
+  </data>
+  <data name="TabWelfare" xml:space="preserve">
+    <value>مؤسسات الرعاية</value>
+  </data>
+  <data name="TabEducation" xml:space="preserve">
+    <value>المؤسسات التعليمية</value>
+  </data>
+  <data name="TabSpecialized" xml:space="preserve">
+    <value>المؤسسات المتخصصة</value>
+  </data>
+  <data name="TabVocational" xml:space="preserve">
+    <value>المؤسسات المهنية</value>
+  </data>
+  <data name="TabHealth" xml:space="preserve">
+    <value> المؤسسات الصحية</value>
+  </data>
+  <data name="WelfareTitle" xml:space="preserve">
+    <value>المؤسسات الاجتماعية</value>
+  </data>
+  <data name="Welfare1" xml:space="preserve">
+    <value>مركز الإمام الخوئي (بيروت – الدوحة: 1977)</value>
+  </data>
+  <data name="Welfare2" xml:space="preserve">
+    <value>مركز الإمام زين العابدين (البقاع – الهرمل: 1986)</value>
+  </data>
+  <data name="Welfare3" xml:space="preserve">
+    <value>مركز الإمام علي (الجنوب – معروب: 1991)</value>
+  </data>
+  <data name="Welfare4" xml:space="preserve">
+    <value>مركز السيدة مريم (الجنوب – جويا: 1994)</value>
+  </data>
+  <data name="Welfare5" xml:space="preserve">
+    <value>مركز السيدة خديجة الكبرى (بيروت – بئر حسن: 1996)</value>
+  </data>
+  <data name="Welfare6" xml:space="preserve">
+    <value>مركز النبي إبراهيم (الجنوب – الخيام: 2005)</value>
+  </data>
+  <data name="Welfare7" xml:space="preserve">
+    <value>مركز الإمام الرضا (الجنوب – النبطية: 2007)</value>
+  </data>
+  <data name="Welfare8" xml:space="preserve">
+    <value>مركز النبي يوسف (بيروت – الدوحة: 2008)</value>
+  </data>
+  <data name="Welfare9" xml:space="preserve">
+    <value>مركز الإمام الهادي لذوي الاحتياجات الخاصة (بيروت – بئر حسن: 1988)</value>
+  </data>
+  <data name="Welfare10" xml:space="preserve">
+    <value>مركز الخير (الجنوب – بنت جبيل: 2011)
+</value>
+  </data>
+  <data name="Welfare11" xml:space="preserve">
+    <value>مركز الحوراء (البقاع – علي النهري: 2016)</value>
+  </data>
+  <data name="Institutions_Education_AlKawthar" xml:space="preserve">
+    <value>مدرسة الثانوية الكوثر (بيروت – طريق المطار: 1996)
+</value>
+  </data>
+  <data name="Institutions_Education_ImamHassan" xml:space="preserve">
+    <value>مدرسة الإمام الحسن الثانوية (بيروت – الرويس: 1992)
+</value>
+  </data>
+  <data name="Institutions_Education_AlMujtaba" xml:space="preserve">
+    <value>مدرسة الإمام المجتبى الثانوية (بيروت – حي السلم: 1991)
+</value>
+  </data>
+  <data name="Institutions_Education_AlAbrar" xml:space="preserve">
+    <value>مدرسة الأبرار (بيروت – الدوحة، خلدة: 1981)
+</value>
+  </data>
+  <data name="Institutions_Education_ImamJaafar" xml:space="preserve">
+    <value>مدرسة الإمام جعفر الصادق (الجنوب – جويا: 1992)
+</value>
+  </data>
+  <data name="Institutions_Education_ImamAli" xml:space="preserve">
+    <value>مدرسة الإمام علي (الجنوب – معروب: 1991)
+</value>
+  </data>
+  <data name="Institutions_Education_AlRahma" xml:space="preserve">
+    <value>مدرسة الرحمة الثانوية (الجنوب – النبطية: 2001)
+</value>
+  </data>
+  <data name="Institutions_Education_AlIshraq" xml:space="preserve">
+    <value>مدرسة الإشراق (الجنوب – بنت جبيل: 2002)
+</value>
+  </data>
+  <data name="Institutions_Education_IssaBinMaryam" xml:space="preserve">
+    <value>مدرسة عيسى بن مريم (الجنوب – الخيام: 2002)
+</value>
+  </data>
+  <data name="Institutions_Education_ImamJawad" xml:space="preserve">
+    <value>مدرسة الإمام الجواد الثانوية (البقاع – علي النهري: 1990)
+</value>
+  </data>
+  <data name="Institutions_Education_AlBashaer" xml:space="preserve">
+    <value>مدرسة البشائر الثانوية (البقاع – دورس: 2000)
+</value>
+  </data>
+  <data name="Institutions_Education_MessengerOfLove" xml:space="preserve">
+    <value>مدرسة رسول المحبة (جبل لبنان – جبيل: 2008)
+
+</value>
+  </data>
+  <data name="Institutions_Specialized_ImamAlHadi" xml:space="preserve">
+    <value>مؤسسة الإمام الهادي (بيروت – طريق المطار: 1988)
+</value>
+  </data>
+  <data name="Institutions_Specialized_AlNour" xml:space="preserve">
+    <value>مدرسة النور للمكفوفين
+</value>
+  </data>
+  <data name="Institutions_Specialized_AlBayan" xml:space="preserve">
+    <value>مدرسة البيان لصعوبات اللغة والتواصل
+
+</value>
+  </data>
+  <data name="Institutions_Vocational_DarAlSadeq" xml:space="preserve">
+    <value>دار الصادق للتربية (بيروت – بئر حسن: 1995)
+</value>
+  </data>
+  <data name="Institutions_Vocational_AlHadi" xml:space="preserve">
+    <value>مدرسة الهادي الفنية (بيروت – بئر حسن: 2002)
+</value>
+  </data>
+  <data name="Institutions_Vocational_AlBatoul" xml:space="preserve">
+    <value>معهد البتول الفني للبنات (الجنوب – جويا: 2006)
+
+</value>
+  </data>
+  <data name="Institutions_Health_Bahman" xml:space="preserve">
+    <value>مستشفى بهمن (بيروت – حارة حريك: 1999)
+</value>
+  </data>
+  <data name="Institutions_Health_AlAbbas" xml:space="preserve">
+    <value>مركز العباس الصحي الاجتماعي (الجنوب – ياطر: 2003)
+</value>
+  </data>
+  <data name="Institutions_Health_ImamHusseinDispensary" xml:space="preserve">
+    <value>مستوصف الإمام الحسين الطبي (البقاع – جلالا: 2004)
+</value>
+  </data>
+  <data name="Institutions_Health_SayyidaZahraa" xml:space="preserve">
+    <value>مركز السيدة الزهراء الصحي والاجتماعي – دار الأمان للمسنين (الجنوب – العباسية: 2007)
+
+</value>
+  </data>
+  <data name="CoreValues_Title" xml:space="preserve">
+    <value>قيمنا الأساسية
+</value>
+  </data>
+  <data name="CoreValues_Intro" xml:space="preserve">
+    <value>في المبرّات، توجه قيمنا كل ما نقوم به – من التعليم والرعاية إلى خدمة المجتمع. هذه المبادئ تجسّد التزامنا بالإنسانية والخدمة.
+</value>
+  </data>
+  <data name="CoreValues_Compassion_Desc" xml:space="preserve">
+    <value>نرعى بعمق الضعفاء، وخاصة الأيتام والأسر المحتاجة.
+</value>
+  </data>
+  <data name="CoreValues_CommunityService_Title" xml:space="preserve">
+    <value>خدمة المجتمع
+</value>
+  </data>
+  <data name="CoreValues_Quote" xml:space="preserve">
+    <value>« ليس مؤمناً من شبع وجاره إلى جانبه جائع. » – النبي محمد (ص)
+
+</value>
+  </data>
+  <data name="Institutions_Vocational_Sakinah" xml:space="preserve">
+    <value>معهد السيدة سكينة الفني (بيروت – بئر حسن: 2003)
+</value>
+  </data>
+  <data name="Institutions_Vocational_AliAkbar" xml:space="preserve">
+    <value>معهد علي أكبر الفني (بيروت – خلدة: 1992)
+
+</value>
+  </data>
+  <data name="Institutions_Vocational_HealthSciences" xml:space="preserve">
+    <value>معهد المبرّات للعلوم الصحية (بيروت – حارة حريك: 1994)
+</value>
+  </data>
+  <data name="Institutions_Specialized_AlRaja" xml:space="preserve">
+    <value>مدرسة الرجاء للصم
+</value>
+  </data>
+  <data name="Institutions_Vocational_AlQassem" xml:space="preserve">
+    <value>معهد القاسم الفني (بيروت – خلدة: 2004)
+</value>
+  </data>
+  <data name="Institutions_Education_ImamKadhim" xml:space="preserve">
+    <value>مدرسة الإمام الكاظم (البقاع – علي النهري: 1999)
+</value>
+  </data>
+  <data name="Institutions_Education_ImamBaqir" xml:space="preserve">
+    <value>مدرسة الإمام الباقر الثانوية (البقاع – الهرمل: 1986)
+</value>
+  </data>
+  <data name="Institutions_Education_ImamHussein" xml:space="preserve">
+    <value>مدرسة الإمام الحسين (البقاع الغربي – سحمر: 1999)
+</value>
+  </data>
+  <data name="CoreValues_EquityInclusion_Title" xml:space="preserve">
+    <value>الإنصاف والشمول
+</value>
+  </data>
+  <data name="CoreValues_Compassion_Title" xml:space="preserve">
+    <value>الرحمة
+</value>
+  </data>
+  <data name="CoreValues_Integrity_Title" xml:space="preserve">
+    <value>النزاهة</value>
+  </data>
+  <data name="CoreValues_Integrity_Desc" xml:space="preserve">
+    <value>نتمسك بالصدق والشفافية والمسؤولية في كل ما نقوم به.
+</value>
+  </data>
+  <data name="CoreValues_Education_Title" xml:space="preserve">
+    <value>التعليم
+</value>
+  </data>
+  <data name="CoreValues_Education_Desc" xml:space="preserve">
+    <value>نمنح الحياة القوة من خلال التعلم والنمو والفرص.
+</value>
+  </data>
+  <data name="CoreValues_CommunityService_Desc" xml:space="preserve">
+    <value>نخدم المجتمع بالمحبة والكرامة والتفاني.
+</value>
+  </data>
+  <data name="CoreValues_EquityInclusion_Desc" xml:space="preserve">
+    <value>نحترم كرامة وحقوق جميع الأفراد على قدم المساواة.
+</value>
+  </data>
+  <data name="Partners_Title" xml:space="preserve">
+    <value>الشركاء والداعمون
+</value>
+  </data>
+  <data name="Partners_Intro" xml:space="preserve">
+    <value>جمعية المبرات الخيرية ترتبط بفخر بالعديد من الهيئات والشبكات والمجالس الوطنية والدولية.
+</value>
+  </data>
+  <data name="Partner_LebaneseEconomicCouncil" xml:space="preserve">
+    <value>المجلس الاقتصادي والاجتماعي اللبناني
+</value>
+  </data>
+  <data name="Partner_NationalCouncilSocialServices" xml:space="preserve">
+    <value>المجلس الوطني للخدمات الاجتماعية
+</value>
+  </data>
+  <data name="Partner_TeachersSyndicate" xml:space="preserve">
+    <value>نقابة المعلمين
+</value>
+  </data>
+  <data name="Partner_ArabScoutOrganization" xml:space="preserve">
+    <value>المنظمة الكشفية العربية
+</value>
+  </data>
+  <data name="Partner_LebanonScoutFederation" xml:space="preserve">
+    <value>اتحاد كشاف لبنان
+</value>
+  </data>
+  <data name="Partner_CompensationFundBoard" xml:space="preserve">
+    <value>مجلس إدارة صندوق التعويضات
+</value>
+  </data>
+  <data name="Partner_UNESCOAssociatedSchools" xml:space="preserve">
+    <value>شبكة المدارس المنتسبة لليونسكو
+</value>
+  </data>
+  <data name="Partner_NationalCommissionLebaneseWomen" xml:space="preserve">
+    <value>الهيئة الوطنية لشؤون المرأة اللبنانية
+</value>
+  </data>
+  <data name="Partner_NationalCommissionDisabilities" xml:space="preserve">
+    <value>الهيئة الوطنية للأشخاص ذوي الإعاقة
+</value>
+  </data>
+  <data name="Partner_ArabNetworkCivilSociety" xml:space="preserve">
+    <value>الشبكة العربية للمنظمات المدنية
+</value>
+  </data>
+  <data name="Partner_LebaneseFederationDisabledSports" xml:space="preserve">
+    <value>الاتحاد اللبناني لرياضات ذوي الإعاقة
+</value>
+  </data>
+  <data name="Partner_NetworkVolunteerAssociations" xml:space="preserve">
+    <value>شبكة الجمعيات التطوعية
+</value>
+  </data>
+  <data name="Partner_CurriculumRevisionCERD" xml:space="preserve">
+    <value>لجنة مراجعة المناهج – المركز التربوي للبحوث والإنماء
+</value>
+  </data>
+  <data name="Partner_IslamicEducationalForum" xml:space="preserve">
+    <value>منتدى التنسيق للمؤسسات التربوية الإسلامية
+
+</value>
+  </data>
+  <data name="PhotoArchive_Intro" xml:space="preserve">
+    <value>خدمة الإنسانية
+</value>
+  </data>
+  <data name="PhotoArchive_Heading" xml:space="preserve">
+    <value>أرشيف الصور
+</value>
+  </data>
+  <data name="Partner_CoordinationCommitteeAutism" xml:space="preserve">
+    <value>لجنة تنسيق جمعيات التوحد
+</value>
+  </data>
+  <data name="Partner_WorldFederationMuslimScouts" xml:space="preserve">
+    <value>الاتحاد العالمي للكشاف المسلم
+</value>
+  </data>
+  <data name="Partner_UnionPrivateEducational" xml:space="preserve">
+    <value>اتحاد المؤسسات التربوية الخاصة
+</value>
+  </data>
+  <data name="Partner_HigherCouncilChildhood" xml:space="preserve">
+    <value>المجلس الأعلى للطفولة
+</value>
+  </data>
+  <data name="Partner_UnionIntellectualDisability" xml:space="preserve">
+    <value>اتحاد الجمعيات للإعاقة الذهنية
+</value>
+  </data>
+</root>

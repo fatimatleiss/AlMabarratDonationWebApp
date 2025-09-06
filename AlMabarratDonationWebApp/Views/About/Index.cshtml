@@ -1,0 +1,324 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    Layout = "_Layout";
+}
+
+@{
+    ViewData["Title"] = "About Page";
+}
+<head>
+    <!-- Link to CSS file -->
+
+    <link rel="stylesheet" href="~/css/style.css" />
+    <link rel="stylesheet" href="~/css/about.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <section class="bannr-section" style="background-image:url('@Url.Content("~/img/background_image_4.jpg")');">
+        <div class="container">
+            <div class="bannr-text">
+                <img src="~/img/heading-img.png" alt="icon">
+                <h2>@Localizer["About"]</h2>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">  @Localizer["About"]</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+    <section class="gap position-relative">
+        <div class="container">
+            <div class="heading">
+                <img src="~/img/heading-img.png" alt="icon">
+                <p>@Localizer["SectionWelcome"]</p>
+                <h2>@Localizer["SectionTitle"]</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="islamic-history">
+                        <p>@Localizer["Paragraph1"]</p>
+                        <ul class="list">
+                            <li>@Localizer["List1"]</li>
+                            <li>@Localizer["List2"]</li>
+                            <li>@Localizer["List3"]</li>
+                            <li>@Localizer["List4"]</li>
+                            <li>@Localizer["List5"]</li>
+                        </ul>
+                        <a href="#" class="btn">@Localizer["ReadMore"]</a>
+                    </div>
+                </div>
+                <div class="col-lg-7 col-12 mt-4 mt-lg-0">
+                    <div class="text-center">
+                        <img src="~/img/about1.jpg" class="img-fluid rounded shadow" alt="About Image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="founder-section_ab">
+        <img src="~/img/Sayed_Mohammad_Hussein_Fadlallah.jpg" alt="@Localizer["FounderImageAlt"]" class="founder-image_ab" />
+        <div class="founder-info_ab">
+            <h2>@Localizer["FounderTitle"]</h2>
+            <p>
+                @Localizer["FounderParagraph"]
+            </p>
+            <div class="vision-box_ab">
+                @Localizer["FounderVision"]
+            </div>
+        </div>
+    </section>
+
+
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h2>4000<sup>+</sup></h2>
+            <div class="img-container">
+                <img src="~/img/about2.jpg" alt="@Localizer["StatOrphansHover"]" class="card-img">
+                <div class="hover-text">@Localizer["StatOrphansHover"]</div>
+            </div>
+            <h5 class="card-title">@Localizer["StatOrphansTitle"]</h5>
+        </div>
+
+        <div class="stat-card">
+            <h2>600<sup>+</sup></h2>
+            <div class="img-container">
+                <img src="~/img/disabilities.jpg" alt="@Localizer["StatDisabilitiesHover"]" class="card-img">
+                <div class="hover-text">@Localizer["StatDisabilitiesHover"]</div>
+            </div>
+            <h5 class="card-title">@Localizer["StatDisabilitiesTitle"]</h5>
+        </div>
+
+        <div class="stat-card">
+            <h2>15<sup>+</sup></h2>
+            <div class="img-container">
+                <img src="~/img/school.webp" alt="@Localizer["StatSchoolsHover"]" class="card-img">
+                <div class="hover-text">@Localizer["StatSchoolsHover"]</div>
+            </div>
+            <h5 class="card-title">@Localizer["StatSchoolsTitle"]</h5>
+        </div>
+
+        <div class="stat-card">
+            <h2>6<sup>+</sup></h2>
+            <div class="img-container">
+                <img src="~/img/vocational.jpg" alt="@Localizer["StatVocationalHover"]" class="card-img">
+                <div class="hover-text">@Localizer["StatVocationalHover"]</div>
+            </div>
+            <h5 class="card-title">@Localizer["StatVocationalTitle"]</h5>
+        </div>
+    </div>
+
+
+
+    <section class="mabarat-section_ab">
+
+        <h2 class="section-title_ab">@Localizer["SectionTitle2"]</h2>
+
+        <ul class="tabs-nav_ab">
+            <li><a href="#welfare" class="tab-link_ab active">@Localizer["TabWelfare"]</a></li>
+            <li><a href="#education" class="tab-link_ab">@Localizer["TabEducation"]</a></li>
+            <li><a href="#specialized" class="tab-link_ab">@Localizer["TabSpecialized"]</a></li>
+            <li><a href="#vocational" class="tab-link_ab">@Localizer["TabVocational"]</a></li>
+            <li><a href="#health" class="tab-link_ab">@Localizer["TabHealth"]</a></li>
+        </ul>
+
+        <!-- Tabs Content -->
+        <div class="tabs-content_ab">
+            <div id="welfare" class="tab-content_ab active">
+                <ul class="institution-list_ab">
+                    <li>@Localizer["Welfare1"]</li>
+                    <li>@Localizer["Welfare2"]</li>
+                    <li>@Localizer["Welfare3"]</li>
+                    <li>@Localizer["Welfare4"]</li>
+                    <li>@Localizer["Welfare5"]</li>
+                    <li>@Localizer["Welfare6"]</li>
+                    <li>@Localizer["Welfare7"]</li>
+                    <li>@Localizer["Welfare8"]</li>
+                    <li>@Localizer["Welfare9"]</li>
+                    <li>@Localizer["Welfare10"]</li>
+                    <li>@Localizer["Welfare11"]</li>
+                </ul>
+            </div>
+        </div>
+        <div id="education" class="tab-content_ab">
+            <ul class="institution-list_ab">
+                <li>@Localizer["Institutions_Education_AlKawthar"]</li>
+                <li>@Localizer["Institutions_Education_ImamHassan"]</li>
+                <li>@Localizer["Institutions_Education_AlMujtaba"]</li>
+                <li>@Localizer["Institutions_Education_AlAbrar"]</li>
+                <li>@Localizer["Institutions_Education_ImamJaafar"]</li>
+                <li>@Localizer["Institutions_Education_ImamAli"]</li>
+                <li>@Localizer["Institutions_Education_AlRahma"]</li>
+                <li>@Localizer["Institutions_Education_AlIshraq"]</li>
+                <li>@Localizer["Institutions_Education_IssaBinMaryam"]</li>
+                <li>@Localizer["Institutions_Education_ImamJawad"]</li>
+                <li>@Localizer["Institutions_Education_ImamKadhim"]</li>
+                <li>@Localizer["Institutions_Education_AlBashaer"]</li>
+                <li>@Localizer["Institutions_Education_ImamBaqir"]</li>
+                <li>@Localizer["Institutions_Education_ImamHussein"]</li>
+                <li>@Localizer["Institutions_Education_MessengerOfLove"]</li>
+            </ul>
+        </div>
+
+
+        <div id="specialized" class="tab-content_ab">
+            <ul class="institution-list_ab">
+                <li>@Localizer["Institutions_Specialized_ImamAlHadi"]</li>
+                <li>@Localizer["Institutions_Specialized_AlNour"]</li>
+                <li>@Localizer["Institutions_Specialized_AlRaja"]</li>
+                <li>@Localizer["Institutions_Specialized_AlBayan"]</li>
+            </ul>
+        </div>
+
+
+        <div id="vocational" class="tab-content_ab">
+            <ul class="institution-list_ab">
+                <li>@Localizer["Institutions_Vocational_DarAlSadeq"]</li>
+                <li>@Localizer["Institutions_Vocational_AliAkbar"]</li>
+                <li>@Localizer["Institutions_Vocational_AlHadi"]</li>
+                <li>@Localizer["Institutions_Vocational_Sakinah"]</li>
+                <li>@Localizer["Institutions_Vocational_HealthSciences"]</li>
+                <li>@Localizer["Institutions_Vocational_AlQassem"]</li>
+                <li>@Localizer["Institutions_Vocational_AlBatoul"]</li>
+            </ul>
+        </div>
+        <div id="health" class="tab-content_ab">
+            <ul class="institution-list_ab">
+                <li>@Localizer["Institutions_Health_Bahman"]</li>
+                <li>@Localizer["Institutions_Health_AlAbbas"]</li>
+                <li>@Localizer["Institutions_Health_ImamHusseinDispensary"]</li>
+                <li>@Localizer["Institutions_Health_SayyidaZahraa"]</li>
+            </ul>
+        </div>
+
+
+    </section>
+
+
+
+    <section class="ab_core-values-section">
+        <h2>@Localizer["CoreValues_Title"]</h2>
+        <p class="ab_intro">
+            @Localizer["CoreValues_Intro"]
+        </p>
+
+        <div class="ab_values-grid">
+            <div class="ab_value-card">
+                <div class="ab_value-icon">❤</div>
+                <div class="ab_value-title">@Localizer["CoreValues_Compassion_Title"]</div>
+                <div class="ab_value-desc">@Localizer["CoreValues_Compassion_Desc"]</div>
+            </div>
+            <div class="ab_value-card">
+                <div class="ab_value-icon">🛡</div>
+                <div class="ab_value-title">@Localizer["CoreValues_Integrity_Title"]</div>
+                <div class="ab_value-desc">@Localizer["CoreValues_Integrity_Desc"]</div>
+            </div>
+            <div class="ab_value-card">
+                <div class="ab_value-icon">📚</div>
+                <div class="ab_value-title">@Localizer["CoreValues_Education_Title"]</div>
+                <div class="ab_value-desc">@Localizer["CoreValues_Education_Desc"]</div>
+            </div>
+            <div class="ab_value-card">
+                <div class="ab_value-icon">🤝</div>
+                <div class="ab_value-title">@Localizer["CoreValues_CommunityService_Title"]</div>
+                <div class="ab_value-desc">@Localizer["CoreValues_CommunityService_Desc"]</div>
+            </div>
+            <div class="ab_value-card">
+                <div class="ab_value-icon">⚖</div>
+                <div class="ab_value-title">@Localizer["CoreValues_EquityInclusion_Title"]</div>
+                <div class="ab_value-desc">@Localizer["CoreValues_EquityInclusion_Desc"]</div>
+            </div>
+        </div>
+
+        <div class="ab_quote">
+            @Localizer["CoreValues_Quote"]
+        </div>
+    </section>
+
+
+    <section class="ab_partners-section">
+        <h2 class="ab_section-title">@Localizer["Partners_Title"]</h2>
+        <p class="ab_intro">@Localizer["Partners_Intro"]</p>
+
+        <div class="ab_partners-grid">
+            <div class="ab_partner-card">@Localizer["Partner_LebaneseEconomicCouncil"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_NationalCouncilSocialServices"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_TeachersSyndicate"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_ArabScoutOrganization"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_WorldFederationMuslimScouts"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_HigherCouncilChildhood"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_LebanonScoutFederation"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_CompensationFundBoard"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_UNESCOAssociatedSchools"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_NationalCommissionLebaneseWomen"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_NationalCommissionDisabilities"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_ArabNetworkCivilSociety"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_LebaneseFederationDisabledSports"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_NetworkVolunteerAssociations"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_UnionIntellectualDisability"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_UnionPrivateEducational"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_CoordinationCommitteeAutism"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_CurriculumRevisionCERD"]</div>
+            <div class="ab_partner-card">@Localizer["Partner_IslamicEducationalForum"]</div>
+        </div>
+    </section>
+
+
+
+    <section class="ab_services-section">
+        <div class="container">
+            <div class="ab_services-heading">
+                <img src="~/img/heading-img.png" alt="icon">
+                <p>@Localizer["PhotoArchive_Intro"]</p>
+                <h2>@Localizer["PhotoArchive_Heading"]</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-3">
+                    <div class="ab_service-card">
+                        <img src="~/img/archive1.jpg">
+
+
+                    </div>
+                    <div class="ab_service-card">
+                        <img src="~/img/archive2.jpg">
+
+
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ab_services-video">
+                        <a data-fancybox href="https://www.youtube.com/watch?v=G0nxeTw9tZA">
+                            <svg width="11" height="17" viewBox="0 0 11 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11 8.49951L0.5 0.27227L0.5 16.7268L11 8.49951Z" fill="#000"></path>
+                            </svg>
+                        </a>
+                        <img src="~/img/video.jpg">
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="ab_service-card">
+                        <img src="~/img/archive3.jpg">
+
+
+                    </div>
+                    <div class="ab_service-card">
+                        <img src="~/img/archive4.jpg">
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="~/js/about.js"></script> <!-- Add your JS file here -->
+</body> 

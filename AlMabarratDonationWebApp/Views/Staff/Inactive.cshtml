@@ -1,0 +1,37 @@
+﻿@model List<AlMabarratDonationWebApp.Core.Entities.Staff>
+
+@{
+    ViewData["Title"] = "Inactive Staff";
+    Layout = "_AdminLayout";
+}
+
+<div class="inactive-staff">
+    <h2 class="inactive-staff__title">Inactive Staff Members</h2>
+
+    <div class="inactive-staff__table-container">
+        <table class="inactive-staff__table">
+            <thead class="inactive-staff__table-header">
+                <tr>
+                    <th class="inactive-staff__header-cell">Full Name</th>
+                    <th class="inactive-staff__header-cell">Email</th>
+                    <th class="inactive-staff__header-cell">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="inactive-staff__table-body">
+                @foreach (var staff in Model)
+                {
+                    <tr class="inactive-staff__row">
+                        <td class="inactive-staff__cell">@staff.User?.FullName</td>
+                        <td class="inactive-staff__cell">@staff.User?.Email</td>
+                        <td class="inactive-staff__cell inactive-staff__actions">
+                            <a asp-action="Edit" asp-route-id="@staff.StaffID"
+                               class="inactive-staff__action-btn inactive-staff__action-btn--primary">
+                                Edit / Reactivate
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
